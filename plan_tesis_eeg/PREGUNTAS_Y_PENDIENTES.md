@@ -27,7 +27,10 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | D7 | Aumentos clásicos | **Solo traslación en el tiempo.** La inversión de espejo (inversión temporal del segmento) **se descartó** porque invierte la fase del SSVEP. |
 | D8 | Métricas de clasificación | **Exactitud (*accuracy*) media ± desviación estándar entre sujetos e ITR** (bits/min). |
 | D9 | Métricas de generación | **PSD y SNR**, más otras que aún se están investigando. |
-| D10 | Protocolo de evaluación | **Entre sujetos con LOSO** (*leave-one-subject-out*); el generador y los aumentos se ajustan solo con los sujetos de entrenamiento de cada iteración. Redactado en 4.5. |
+| D10 | Protocolo de evaluación | **Entre sujetos, con validación cruzada de 5 grupos de sujetos** (*leave-one-group-out*), asignados al azar en cada base. El generador y los aumentos se ajustan solo con los sujetos de entrenamiento de cada iteración. Redactado en 4.5. |
+| D12 | Escasez (OE4) | **Eje A, todos los niveles:** de 1 a 6 bloques por sujeto de entrenamiento en Benchmark y de 1 a 4 en BETA (verificar; P10). |
+| D13 | Proporción de aumento | **r = 1** (una señal aumentada por cada señal real), igual para la traslación y para el Transformer. Sin análisis de sensibilidad. |
+| D14 | Repeticiones | **3 semillas por nivel**, promediadas por sujeto antes de calcular la media ± DE entre sujetos. |
 | D11 | FBCCA | **Línea base del estado del arte:** no se entrena, así que se evalúa una vez por sujeto de prueba y no depende del aumento. |
 | - | Enlaces de referencias | **Se mantienen como están**; se cambiarán por enlaces oficiales más adelante. |
 
@@ -36,8 +39,7 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | # | Pregunta | Afecta a |
 |---|---|---|
 | Q2b | **Otras métricas de generación** (por investigar): candidatas a evaluar (verificar), como la correlación temporal real/sintético, la distancia entre PSD medias, la SNR en armónicos, la visualización t-SNE/UMAP y *train-on-synthetic-test-on-real* (TSTR). | OE2, 4.7 |
-| Q3 | **Regímenes de escasez para OE4 (marcador P10 en 4.5).** Ya se eligió el **eje A** (bloques por sujeto de entrenamiento; redactado en 4.5). Falta decidir los niveles concretos, la proporción *r* y el número de semillas. Ver la sección I. | OE4, 4.5, 4.8 |
-| Q7 | **¿LOSO completo o validación por grupos de sujetos?** LOSO exige entrenar un generador por iteración (35 en Benchmark y 70 en BETA (verificar), multiplicado por los niveles de escasez). Una alternativa más barata es la validación cruzada de k grupos de sujetos (p. ej. k = 5). Por ahora 4.5 dice LOSO. | 4.5, 5.2 |
+| Q8 | **¿Se estratifican los grupos de BETA?** En BETA la duración del estímulo cambia según el sujeto (2 s en S1–S15 y 3 s en S16–S70 (verificar)). Con una asignación puramente aleatoria, un grupo podría concentrar sujetos de 2 s. Opción: repartir esos 15 sujetos de forma equilibrada (3 por grupo) y recortar todas las ventanas a la misma duración. | 4.5, 4.7 |
 | Q6 | **¿Hipótesis y variables?** El plan no las tiene; confirmar si la guía de la UNI las exige. | Estructura |
 
 > **Nota sobre la traslación en el tiempo (D7):** al desplazar la ventana también cambia la fase
@@ -58,7 +60,7 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | P05 | 1.2 | Buscar acerca de generalizacion y detalles con respecto a los metodos | Evidencia de la caída de exactitud entre sujetos (*cross-subject*) frente a dentro de sujeto (*within-subject*). |
 | P06 | 1.2 | Hablar de los metodos de aumento de datos clasicos | Un párrafo sobre **traslación en el tiempo** (D7), con su cita IEEE. |
 | P09 | 4.5 | Agregar referencia IEEE de la fórmula del ITR | Citar la fuente original de la fórmula del ITR (la de Wolpaw et al. es la habitual (verificar)) y añadirla a REFERENCIAS. |
-| P10 | 4.5 | Definir los niveles de escasez… | Responder Q3 y redactar los niveles concretos. |
+| P10 | 4.5 | Verificar el número de bloques por sujeto de Benchmark y BETA en sus artículos originales y agregar sus referencias IEEE | Confirmar 6 y 4 bloques (y 35 y 70 sujetos) y añadir ambas referencias a REFERENCIAS. |
 | P07 | 1.2 | Hablar acerca de la ia generativa y su uso en generacion de datos extras | Un párrafo sobre modelos generativos para EEG sintético (GAN, VAE, difusión, Transformers) enlazado con [4], que conduzca a la elección de Transformers (D1). |
 
 Resueltos: P03 (se eliminó la afirmación sobre las armónicas en FBCCA) y P08 (D1: Transformers).
@@ -129,12 +131,14 @@ Resueltos: P03 (se eliminó la afirmación sobre las armónicas en FBCCA) y P08 
 | 28/11/2026 | 1.2.1 | "la *BCI literacy*" | "la *BCI illiteracy*" |
 | 28/11/2026 | 4.5 | Sección vacía | Redacción nueva autorizada: diseño experimental (3 condiciones × 4 clasificadores × 2 bases), LOSO entre sujetos, prevención de filtración, FBCCA como línea base, exactitud ± DE e ITR, y escasez (P09, P10 pendientes) |
 | 28/11/2026 | 4.5 | "variando la cantidad de datos reales disponibles para el entrenamiento [[P10…]]" | "variando el número de bloques de registro utilizados de cada sujeto de entrenamiento… El sujeto de prueba se evalúa siempre con la totalidad de sus bloques [[P10…]]" (eje A) |
+| 28/11/2026 | 4.5 | "validación cruzada dejando un sujeto fuera (*leave-one-subject-out*, LOSO)…" | "validación cruzada dejando un grupo de sujetos fuera (*leave-one-group-out*)… cinco grupos disjuntos…" |
+| 28/11/2026 | 4.5 | P10 sobre niveles, r y semillas | Niveles 1–6 (Benchmark) y 1–4 (BETA), proporción 1:1, tres semillas promediadas por sujeto; el nuevo P10 solo pide verificar el número de bloques y citar las bases |
 
 ---
 
 ## H. Qué se tiene que hacer (orden sugerido)
 
-1. Responder Q3 (regímenes de escasez, P10) y Q7 (LOSO o k grupos), e investigar Q2b: cierran 4.5 y definen 4.7.
+1. Responder Q8 (estratificación de BETA), cerrar P09 y P10 con sus referencias e investigar Q2b: cierran 4.5 y definen 4.7.
 2. Conseguir los PDF de [1]–[4] y de las fuentes de Benchmark, BETA, FBCCA, TRCA, EEGNet y WaveNet en la carpeta de evidencias.
 3. Cerrar P01, P02 y P04–P07 en 1.2 con citas IEEE.
 4. Redactar 4.1, 4.2, 4.3, 4.5, 4.6 y 4.7.
@@ -187,9 +191,14 @@ iteraciones × 4 niveles = 420 entrenamientos del generador, más los clasificad
 condición. Si resulta inviable, se puede usar una validación cruzada de 5 grupos de sujetos:
 (5 + 5) × 4 = 40 entrenamientos del generador. Este dato también alimenta 5.2 (presupuesto de GPU).
 
-**Para cerrar P10 hay que decidir:** (1) ~~el eje~~ **eje A elegido (28/11/2026)**, (2) los niveles
-concretos (se recomienda incluir el nivel completo como techo: Benchmark 1, 2, 3, 6 y BETA 1, 2, 4),
-(3) los valores de *r*, (4) el número de semillas por nivel y (5) LOSO o k grupos (Q7).
+**Decisión final (28/11/2026):** eje A con todos los niveles (Benchmark 1–6 y BETA 1–4 bloques),
+r = 1, 3 semillas por nivel y validación cruzada de 5 grupos de sujetos. Todo está redactado en 4.5.
+
+**Costo estimado del generador:** 5 grupos × (6 + 4) niveles × 3 semillas = **150 entrenamientos**
+del Transformer (también el nivel completo lleva 3 semillas, porque las semillas cambian la
+inicialización y el muestreo del generador). A esto se suman los entrenamientos
+de TRCA, el clasificador PSD, EEGNet y WaveNet en cada combinación × 3 condiciones. FBCCA no se
+entrena. Este dato alimenta 5.2 (presupuesto de GPU).
 
 **Semillas:** con *b* bloques de un total de *B* hay varias combinaciones posibles (en Benchmark,
 2 de 6 bloques admite 15). Cada semilla fija qué bloques se conservan, la inicialización de las redes
