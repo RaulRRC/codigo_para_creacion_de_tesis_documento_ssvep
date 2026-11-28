@@ -223,7 +223,7 @@ El método FBCCA se empleará como referencia de comparación del estado del art
 
 El desempeño de cada clasificador se reportará mediante la exactitud (*accuracy*), expresada como la media y la desviación estándar entre los sujetos de prueba, así como la tasa de transferencia de información (*Information Transfer Rate*, ITR), expresada en bits por minuto y calculada a partir de la exactitud, el número de objetivos de estimulación y la duración de la ventana de análisis [[P09: Agregar referencia IEEE de la fórmula del ITR]].
 
-Para analizar el efecto de la escasez de datos (OE4), el protocolo anterior se repetirá variando la cantidad de datos reales disponibles para el entrenamiento [[P10: Definir los niveles de escasez (número de sujetos de entrenamiento y/o número de bloques por sujeto) y la proporción de señales sintéticas por señal real]].
+Para analizar el efecto de la escasez de datos (OE4), el protocolo anterior se repetirá variando el número de bloques de registro utilizados de cada sujeto de entrenamiento, lo que equivale a simular sesiones de calibración de menor duración. El sujeto de prueba se evalúa siempre con la totalidad de sus bloques [[P10: Definir los niveles de bloques por base de datos, la proporción de señales aumentadas por señal real y el número de repeticiones por nivel]].
 
 ## 4.6 Técnicas e Instrumentos de Recolección de Datos.
 

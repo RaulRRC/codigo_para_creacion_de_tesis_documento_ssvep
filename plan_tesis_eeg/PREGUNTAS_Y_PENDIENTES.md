@@ -36,7 +36,7 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | # | Pregunta | Afecta a |
 |---|---|---|
 | Q2b | **Otras métricas de generación** (por investigar): candidatas a evaluar (verificar), como la correlación temporal real/sintético, la distancia entre PSD medias, la SNR en armónicos, la visualización t-SNE/UMAP y *train-on-synthetic-test-on-real* (TSTR). | OE2, 4.7 |
-| Q3 | **Regímenes de escasez para OE4 (marcador P10 en 4.5):** qué eje se reduce (número de sujetos de entrenamiento, número de bloques por sujeto o ambos), qué niveles se usan y cuántas señales sintéticas se añaden por cada señal real. Ver la propuesta en la sección I. | OE4, 4.5, 4.8 |
+| Q3 | **Regímenes de escasez para OE4 (marcador P10 en 4.5).** Ya se eligió el **eje A** (bloques por sujeto de entrenamiento; redactado en 4.5). Falta decidir los niveles concretos, la proporción *r* y el número de semillas. Ver la sección I. | OE4, 4.5, 4.8 |
 | Q7 | **¿LOSO completo o validación por grupos de sujetos?** LOSO exige entrenar un generador por iteración (35 en Benchmark y 70 en BETA (verificar), multiplicado por los niveles de escasez). Una alternativa más barata es la validación cruzada de k grupos de sujetos (p. ej. k = 5). Por ahora 4.5 dice LOSO. | 4.5, 5.2 |
 | Q6 | **¿Hipótesis y variables?** El plan no las tiene; confirmar si la guía de la UNI las exige. | Estructura |
 
@@ -128,6 +128,7 @@ Resueltos: P03 (se eliminó la afirmación sobre las armónicas en FBCCA) y P08 
 | 28/11/2026 | 1.2.2 | "paradigma de Estímulos Visuales en Estado Estable" | "paradigma de Potenciales Evocados Visuales de Estado Estable (SSVEP)" (traducción de *Steady-State Visual Evoked Potentials*, como en 1.1 y 3.2) |
 | 28/11/2026 | 1.2.1 | "la *BCI literacy*" | "la *BCI illiteracy*" |
 | 28/11/2026 | 4.5 | Sección vacía | Redacción nueva autorizada: diseño experimental (3 condiciones × 4 clasificadores × 2 bases), LOSO entre sujetos, prevención de filtración, FBCCA como línea base, exactitud ± DE e ITR, y escasez (P09, P10 pendientes) |
+| 28/11/2026 | 4.5 | "variando la cantidad de datos reales disponibles para el entrenamiento [[P10…]]" | "variando el número de bloques de registro utilizados de cada sujeto de entrenamiento… El sujeto de prueba se evalúa siempre con la totalidad de sus bloques [[P10…]]" (eje A) |
 
 ---
 
@@ -186,5 +187,12 @@ iteraciones × 4 niveles = 420 entrenamientos del generador, más los clasificad
 condición. Si resulta inviable, se puede usar una validación cruzada de 5 grupos de sujetos:
 (5 + 5) × 4 = 40 entrenamientos del generador. Este dato también alimenta 5.2 (presupuesto de GPU).
 
-**Para cerrar P10 hay que decidir:** (1) el eje (A, B o C), (2) los niveles concretos, (3) los
-valores de *r*, (4) el número de semillas por nivel y (5) LOSO o k grupos (Q7).
+**Para cerrar P10 hay que decidir:** (1) ~~el eje~~ **eje A elegido (28/11/2026)**, (2) los niveles
+concretos (se recomienda incluir el nivel completo como techo: Benchmark 1, 2, 3, 6 y BETA 1, 2, 4),
+(3) los valores de *r*, (4) el número de semillas por nivel y (5) LOSO o k grupos (Q7).
+
+**Semillas:** con *b* bloques de un total de *B* hay varias combinaciones posibles (en Benchmark,
+2 de 6 bloques admite 15). Cada semilla fija qué bloques se conservan, la inicialización de las redes
+y el muestreo del generador. Primero se promedian las semillas de cada sujeto y después se calcula la
+media ± DE entre sujetos. El nivel completo (todos los bloques) tiene una sola combinación. Las
+semillas multiplican el costo: 420 entrenamientos × 3 semillas = 1260 con LOSO.
