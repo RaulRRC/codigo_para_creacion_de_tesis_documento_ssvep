@@ -103,7 +103,12 @@ def audit_file(path: Path, kind: str, perfil: str) -> tuple[bool, str]:
         print(f"  Error: No existe el archivo {path}")
         return False, ""
     if kind == "DOCX":
-        text = docx_text(path)
+        try:
+            text = docx_text(path)
+        except Exception as exc:  # PackageNotFoundError / PermissionError cuando Word bloquea el archivo
+            print(f"  Error: no se pudo leer {path.name} ({type(exc).__name__}). "
+                  "¿Está abierto en Word? Ciérrelo y reintente.")
+            return False, ""
     else:
         text = path.read_text(encoding="utf-8")
         text = re.sub(r"<!--.*?-->", "", text, flags=re.S)  # comentarios de autoría

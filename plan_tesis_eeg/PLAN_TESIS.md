@@ -248,11 +248,11 @@ Antes del procesamiento se verificará la integridad de las descargas, comproban
 
 **Preprocesamiento**
 
-Las señales de ambas bases se procesarán con el mismo flujo. En primer lugar, se seleccionarán los canales P3, Pz, P4, O1, Oz y O2. A continuación, se extraerán ventanas de 2 s a partir del inicio del estímulo, lo que corresponde a 500 muestras a 250 Hz contadas desde la muestra situada a 0,5 s del comienzo de cada ensayo. Finalmente, se aplicarán el filtrado y la normalización descritos en las bases teóricas [[P12: Definir la banda del filtro pasa-banda, la necesidad del filtro notch (BETA ya incluye un filtrado de 3 a 100 Hz según su artículo) y el método de normalización]].
+Las señales de ambas bases se procesarán con el mismo flujo. En primer lugar, se seleccionarán los canales P3, Pz, P4, O1, Oz y O2. A continuación, se extraerán ventanas de 2 s a partir del inicio del estímulo, lo que corresponde a 500 muestras a 250 Hz contadas desde la muestra situada a 0,5 s del comienzo de cada ensayo. Luego, se aplicará un filtro pasa-banda de 5 a 100 Hz, rango compatible con la frecuencia de muestreo de 250 Hz de ambas bases. Además, se aplicará un filtro notch de 50 Hz para eliminar el ruido de la línea eléctrica, cuya frecuencia corresponde a la red del lugar de registro [6], [8]. Por último, cada canal de cada ensayo se normalizará mediante z-score, de modo que tenga media cero y desviación estándar unitaria. La media y la desviación estándar se calcularán sobre la propia ventana, por lo que la normalización no utiliza información de otros ensayos ni de otros sujetos.
 
 **Aumento de datos**
 
-El aumento tradicional generará, para cada ensayo real de entrenamiento, una copia mediante traslación en el tiempo, es decir, extrayendo la ventana de 2 s con un desplazamiento respecto al inicio del estímulo [[P13: Definir el desplazamiento máximo y su distribución]]. El aumento generativo producirá, para cada ensayo real de entrenamiento, una señal sintética de la misma frecuencia de estimulación mediante el modelo basado en Transformers, que se entrenará condicionado a la clase de cada ensayo para que las señales sintéticas tengan una etiqueta asignada. En ambos casos se mantiene la proporción 1:1 definida en el diseño. Las ventanas de los sujetos de prueba no se desplazan ni se aumentan.
+El aumento tradicional aplicará la traslación en el tiempo mediante segmentación por ventana deslizante (*sliding-window segmentation*): dentro del periodo de estimulación de cada ensayo real de entrenamiento se extraerán ventanas de 2 s desplazadas sucesivamente un paso fijo respecto al inicio del estímulo. Para mantener la proporción 1:1, por cada ensayo real se seleccionará aleatoriamente una de las ventanas desplazadas [[P13: Definir el paso de deslizamiento y el tratamiento de los participantes S1 a S15 de BETA, cuya estimulación dura exactamente 2 s y no admite ventanas desplazadas dentro del estímulo]]. El aumento generativo producirá, para cada ensayo real de entrenamiento, una señal sintética de la misma frecuencia de estimulación mediante el modelo basado en Transformers, que se entrenará condicionado a la clase de cada ensayo para que las señales sintéticas tengan una etiqueta asignada. En ambos casos se mantiene la proporción 1:1 definida en el diseño. Las ventanas de los sujetos de prueba no se desplazan ni se aumentan.
 
 **Evaluación de la calidad de las señales sintéticas (OE2)**
 
@@ -270,11 +270,11 @@ La exactitud se calculará como la proporción de ensayos correctamente clasific
 ITR = 60 · [log2 M + P log2 P + (1 − P) log2((1 − P) / (M − 1))] / T
 :::
 
-donde M es el número de objetivos (40), P es la exactitud y T es el tiempo por selección en segundos, igual a la duración de la ventana (2 s) más un tiempo de cambio de mirada de 0,55 s, valor empleado en [6].
+donde M es el número de objetivos (40), P es la exactitud y T es el tiempo por selección en segundos, igual a la duración de la ventana (2 s) más un tiempo de cambio de mirada de 0,55 s. Este valor se aplicará a ambas bases de datos, ya que [6] lo adopta siguiendo estudios previos, entre ellos el de la base Benchmark [5].
 
 **Análisis estadístico**
 
-Las diferencias de exactitud e ITR entre condiciones experimentales y entre clasificadores se evaluarán mediante pruebas estadísticas para muestras relacionadas, considerando a cada sujeto de prueba como unidad de análisis [[P15: Definir las pruebas estadísticas y el nivel de significancia]].
+Las diferencias de exactitud e ITR entre condiciones experimentales y entre clasificadores se evaluarán mediante un análisis de varianza (ANOVA) de medidas repetidas, considerando a cada sujeto de prueba como unidad de análisis [[P15: Confirmar la prueba estadística definitiva y el nivel de significancia]].
 
 **Herramientas**
 
