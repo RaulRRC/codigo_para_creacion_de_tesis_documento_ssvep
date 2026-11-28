@@ -159,6 +159,8 @@ Las señales EEG presentan una naturaleza no estacionaria y pueden variar consid
 
 Es un sistema estandarizado para ubicar los electrodos sobre el cuero cabelludo durante el registro de señales EEG. Permite establecer posiciones reproducibles de los electrodos en función de las distancias entre referencias anatómicas de la cabeza. Es importante para identificar los canales cerebrales utilizados en la adquisición y análisis de señales SSVEP.
 
+Las bases de datos empleadas en esta investigación contienen registros de 64 canales [5], [6]. En particular, BETA se registró según el sistema internacional 10-10 [6], que amplía el sistema 10-20 con posiciones intermedias entre los electrodos. En la presente investigación, los canales de dichas bases se adaptarán a las posiciones del sistema 10-20.
+
 **Densidad Espectral de potencia**
 
 [Redacción correspondiente a 3.1 Bases Teóricas – Densidad Espectral de potencia]
@@ -201,7 +203,7 @@ La investigación utilizará registros de señales EEG procedentes de bases de d
 
 Por su naturaleza, el estudio no contempla la captación directa de participantes ni la adquisición experimental de nuevas señales EEG. La unidad de análisis estará constituida por los registros y segmentos de señales EEG disponibles en las bases de datos seleccionadas.
 
-Se utilizarán ambas bases de datos, Benchmark [5] y BETA [6], de la Universidad de Tsinghua.
+Se utilizarán ambas bases de datos, Benchmark [5] y BETA [6], publicadas por el laboratorio BCI de la Universidad de Tsinghua.
 
 La muestra estará conformada por los segmentos de señales EEG seleccionados de dichas bases de datos, considerando los participantes, canales, frecuencias de estímulo y ensayos disponibles.
 
@@ -217,7 +219,7 @@ Cada condición se evalúa con los clasificadores basados en PSD, TRCA, EEGNet y
 
 La evaluación se realizará entre sujetos (*cross-subject*) mediante validación cruzada dejando un grupo de sujetos fuera (*leave-one-group-out*). Los participantes de cada base de datos se asignarán aleatoriamente a cinco grupos disjuntos. En cada iteración, la totalidad de los registros de los participantes de un grupo se reserva como conjunto de prueba y los registros de los participantes de los cuatro grupos restantes conforman el conjunto de entrenamiento. El procedimiento se repite hasta que cada grupo haya sido utilizado una vez como conjunto de prueba, de modo que el desempeño se mide siempre sobre sujetos cuyas señales no fueron vistas durante el entrenamiento.
 
-Dado que en la base BETA la duración de la estimulación varía entre participantes (2 s para los participantes S1 a S15 y 3 s para los participantes S16 a S70) [6], las ventanas de análisis de ambas bases de datos se recortarán a una misma duración de 2 s, correspondiente a la del ensayo más corto. De este modo, todos los sujetos aportan segmentos de igual longitud y la asignación aleatoria a los grupos no introduce diferencias de duración entre los conjuntos de entrenamiento y de prueba. Asimismo, al aplicar la misma duración a Benchmark, cuya estimulación dura 5 s [5], los resultados de ambas bases de datos serán directamente comparables.
+Dado que en la base BETA la duración de la estimulación varía entre participantes (2 s para los participantes S1 a S15 y 3 s para los participantes S16 a S70) [6], las ventanas de análisis de ambas bases de datos se recortarán a una misma duración de 2 s contados desde el inicio del estímulo, correspondiente a la del ensayo más corto. De este modo, todos los sujetos aportan segmentos de igual longitud y la asignación aleatoria a los grupos no introduce diferencias de duración entre los conjuntos de entrenamiento y de prueba. Asimismo, al aplicar la misma duración a Benchmark, cuya estimulación dura 5 s [5], los resultados de ambas bases de datos serán directamente comparables.
 
 Para evitar la filtración de información entre conjuntos, el entrenamiento del modelo generativo, la aplicación de los aumentos tradicionales y el ajuste de hiperparámetros se realizarán exclusivamente con los datos de entrenamiento de cada iteración. Los registros de los sujetos de prueba no intervienen en la generación de señales sintéticas ni en ninguna decisión de modelado.
 
