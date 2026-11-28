@@ -103,7 +103,19 @@ def configurar_documento(doc):
           <w:rPr><w:rFonts w:ascii="{FONT}" w:hAnsi="{FONT}"/><w:sz w:val="24"/></w:rPr>
         </w:style>"""))
 
-    doc.settings.element.append(parse_xml(f'<w:updateFields {ns_w} w:val="true"/>'))
+    # updateFields antes de <w:compat> (orden del esquema CT_Settings) y modo de
+    # compatibilidad Word 2013+ (evita "Modo de compatibilidad" al abrir el archivo)
+    qn = docx.oxml.ns.qn
+    settings = doc.settings.element
+    compat = settings.find(qn("w:compat"))
+    update = parse_xml(f'<w:updateFields {ns_w} w:val="true"/>')
+    if compat is None:
+        settings.append(update)
+    else:
+        compat.addprevious(update)
+        for cs in compat.findall(qn("w:compatSetting")):
+            if cs.get(qn("w:name")) == "compatibilityMode":
+                cs.set(qn("w:val"), "15")
 
 
 # ---------------------------------------------------------------- utilidades

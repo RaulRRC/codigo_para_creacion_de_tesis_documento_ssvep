@@ -8,8 +8,8 @@ Uso:
     python scripts/audit_style_grammar.py --perfil plan_eeg  # Plan de Tesis EEG/SSVEP (UNI)
 
 Perfil plan_eeg:
-    - Las citas numéricas [n] se reportan como ADVERTENCIA (el plan usa estilo numérico
-      hasta que se defina la norma de citación de la UNI).
+    - Norma de citación IEEE: las citas [n] están permitidas y se verifica que cada una
+      tenga su entrada en REFERENCIAS.
     - Se listan los marcadores pendientes [[Pnn: ...]] y [Redacción correspondiente a ...].
     - Se verifica que el .docx contenga exactamente los mismos marcadores que el .md (espejo).
 """
@@ -48,10 +48,19 @@ def audit_text_content(title: str, text: str, perfil: str = "sipangpt") -> tuple
         issues.append(f"Guiones largos em-dash (—) detectados ({len(emdashes)})")
 
     # 3. Citas numéricas entre corchetes ([1], [2], [1, 5], etc.)
+    #    sipangpt: APA 7 -> prohibidas. plan_eeg: IEEE -> obligatorias; se verifica que
+    #    cada cita [n] del cuerpo tenga su entrada [n] en REFERENCIAS.
     brackets = re.findall(r"(?<!`)(?:\[\d+(?:,\s*\d+)*\])(?!`)", text)
-    if brackets:
-        msg = f"Citas numéricas entre corchetes detectadas ({len(brackets)}): {brackets[:5]}"
-        (warnings if perfil == "plan_eeg" else issues).append(msg)
+    if perfil == "plan_eeg":
+        cuerpo, _, refs = text.rpartition("REFERENCIAS")  # la última aparición es el título real
+        citadas = {int(n) for b in re.findall(r"\[(\d+(?:,\s*\d+)*)\]", cuerpo) for n in b.split(",")}
+        listadas = {int(n) for n in re.findall(r"^\s*\[(\d+)\]", refs, flags=re.M)}
+        if citadas - listadas:
+            issues.append(f"Citas IEEE sin entrada en REFERENCIAS: {sorted(citadas - listadas)}")
+        if listadas - citadas:
+            warnings.append(f"Referencias IEEE no citadas en el cuerpo: {sorted(listadas - citadas)}")
+    elif brackets:
+        issues.append(f"Citas numéricas entre corchetes detectadas ({len(brackets)}): {brackets[:5]}")
 
     # 4. Marcadores residuales de borrador no permitidos en producción
     draft_markers = re.findall(r"\b(?:PENDIENTE|BORRADOR)\b", text)
@@ -76,8 +85,7 @@ def reportar(nombre: str, issues: list[str], warnings: list[str]) -> bool:
         for issue in issues:
             print(f"    - {issue}")
         return False
-    print(f"  CORRECTO: Documento {nombre} limpio (0 comas Oxford, 0 em-dashes"
-          f"{'' if warnings else ', 0 citas numéricas'}).")
+    print(f"  CORRECTO: Documento {nombre} limpio (0 comas Oxford, 0 em-dashes, citas conformes).")
     return True
 
 

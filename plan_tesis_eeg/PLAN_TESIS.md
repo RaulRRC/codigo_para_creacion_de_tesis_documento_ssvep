@@ -1,5 +1,7 @@
 <!--
-  PLAN_TESIS.md — Transcripción literal (palabra por palabra) de "PLAN DE TESIS V1.pdf".
+  PLAN_TESIS.md: transcripción literal (palabra por palabra) de "PLAN DE TESIS V1.pdf".
+  Solo se aplican las correcciones autorizadas por los autores (ver bitácora en PREGUNTAS_Y_PENDIENTES.md).
+  Citación: IEEE numérica [n]. Formato: A4, Times New Roman 12, interlineado 1,5.
   Fuente única de verdad del plan. El .docx se regenera con:
       python scripts/build_plan_tesis_docx.py
   Convenciones de relleno (NO alteran el texto original):
@@ -63,33 +65,31 @@ ANEXOS
 
 ## 1.1 Diagnóstico
 
-Las interfaces cerebro- computador (BCI Brain-computer interface) permiten crear una comunicación entre la actividad cerebral y dispositivos externos mediante  procesamiento de señales electroencefalográficas(EEG). Entre los diferentes paradigmas utilizados para implementar estas interfaces se encuentran los potenciales evocados visuales de estado estable (SSVEP), los cuales se producen cuando una persona observa estímulos visuales que parpadean a frecuencias específicas, generando respuestas cerebrales que pueden ser identificadas y clasificadas mediante técnicas de procesamiento de señales y aprendizaje automático.
+Las interfaces cerebro-computadora (Brain-Computer Interfaces, BCI) permiten crear una comunicación entre la actividad cerebral y dispositivos externos mediante  procesamiento de señales electroencefalográficas(EEG). Entre los diferentes paradigmas utilizados para implementar estas interfaces se encuentran los potenciales evocados visuales de estado estable (SSVEP), los cuales se producen cuando una persona observa estímulos visuales que parpadean a frecuencias específicas, generando respuestas cerebrales que pueden ser identificadas y clasificadas mediante técnicas de procesamiento de señales y aprendizaje automático.
 
 El desarrollo de sistemas BCI basados en SSVEP requiere disponer de conjuntos de señales EEG que permitan entrenar y evaluar los modelos de clasificación. Sin embargo, la adquisición de estos registros implica realizar sesiones experimentales con participantes, preparar los equipos de medición y recopilar suficientes ensayos para obtener información representativa de las respuestas cerebrales. Este procedimiento demanda tiempo y recursos, además de estar condicionado por la variabilidad de las señales entre participantes y sesiones experimentales.
 
 ## 1.2 Identificación y Descripción. del Problema de Estudio.
 
-La adquisición de señales EEG para entrenar modelos de clasificación SSVEP requiere sesiones experimentales con voluntarios, lo que demanda tiempo y recursos. Actualmente un investigador dedica una cantidad de tiempo de entre 10 - 45 [[P01: Agregar fuente o calcular en base a los articulos]] min por sujeto por sesión para la adquisición de datos. Esto ocasiona que la cantidad de datos disponibles sea limitada y el desempeño de los clasificadores sea atado al acceso de recursos del laboratorio para la búsqueda de participantes. Debido a esto, esfuerzos para el diseño de clasificadores ajenos al uso de datos de entrenamiento han sido desarrollados y  acogidos por el estado del arte como el FBCCA [[P02: Es el unico metodo?]]. Sin embargo estos se encuentran limitados en su capacidad de discernir frecuencias armónicas [[P03: Corroborar a otros metodos o especificar que solo es para FBCCA]] y limitan el uso de frecuencias para el paradigma SSVEP a un rango determinado por el investigador que puede o no ser restrictivo para la aplicación de uso del interfaz. Por otro lado, recientemente se ha empezado a dar uso de clasificadores en base a deep learning (EEGNet, WaveNet, [[P04: Completar la lista de metodos usados]] ) que se caracterizan por proponer una arquitectura de modelo que sea capaz de aprovechar las características temporales del SSVEP. Sin embargo son propensos a ser dependientes y exclusivos al grupo de sujetos de los cuales los datos fueron extraídos. [[P05: Buscar acerca de generalizacion y detalles con respecto a los metodos]]. Esto deja una brecha entre la capacidad de generalización disponible por el modelo y la cantidad de datos existentes. [[P06: Hablar de los metodos de aumento de datos clasicos]] [[P07: Hablar acerca de la ia generativa y su uso en generacion de datos extras]] Debido a esto, se requiere un método que pueda mejorar la generalización de los modelos mediante aumento de datos sintéticos frente técnicas de aumentos de datos clásicos.
+La adquisición de señales EEG para entrenar modelos de clasificación SSVEP requiere sesiones experimentales con voluntarios, lo que demanda tiempo y recursos. Actualmente un investigador dedica una cantidad de tiempo de entre 10 - 45 [[P01: Agregar fuente o calcular en base a los articulos]] min por sujeto por sesión para la adquisición de datos. Esto ocasiona que la cantidad de datos disponibles sea limitada y el desempeño de los clasificadores sea atado al acceso de recursos del laboratorio para la búsqueda de participantes. Debido a esto, esfuerzos para el diseño de clasificadores ajenos al uso de datos de entrenamiento han sido desarrollados y  acogidos por el estado del arte como el FBCCA [[P02: Es el unico metodo?]]. Sin embargo estos limitan el uso de frecuencias para el paradigma SSVEP a un rango determinado por el investigador que puede o no ser restrictivo para la aplicación de uso de la interfaz. Por otro lado, recientemente se ha empezado a dar uso de clasificadores en base a deep learning (EEGNet, WaveNet, [[P04: Completar la lista de metodos usados]] ) que se caracterizan por proponer una arquitectura de modelo que sea capaz de aprovechar las características temporales del SSVEP. Sin embargo son propensos a ser dependientes y exclusivos al grupo de sujetos de los cuales los datos fueron extraídos. [[P05: Buscar acerca de generalizacion y detalles con respecto a los metodos]]. Esto deja una brecha entre la capacidad de generalización disponible por el modelo y la cantidad de datos existentes. [[P06: Hablar de los metodos de aumento de datos clasicos]] [[P07: Hablar acerca de la ia generativa y su uso en generacion de datos extras]] Debido a esto, se requiere un método que pueda mejorar la generalización de los modelos mediante aumento de datos sintéticos frente técnicas de aumentos de datos clásicos.
 
 ### 1.2.1 Antecedentes Bibliográficos.
 
 Según Riascos, et al [1] y Karikari, et al [2]. Existe la necesidad de trabajar con modelos de machine learning que puedan aprender de data pequeña. Usualmente experimentos de BCI y aplicaciones se limitan a sólo recolectar unas pocas muestras de datos para el entrenamiento de modelos. Asimismo la calibración resultante es tediosa y consume tiempo para el usuario.
 
-Asimismo, yadav et al [3]. Menciona que existe otro factor que afecta a los investigadores de BCI, el letrado de BCI de los usuarios. Se menciona que dentro del 15 al 30% de personas no son capaces de producir señales EEG suficientemente robustas para ser útiles en un sistema BCI. Esto, nuevamente, introduce tiempos largos para la adquisición nuevos datos experimentales.
+Asimismo, yadav et al [3]. Menciona que existe otro factor que afecta a los investigadores de BCI, la *BCI illiteracy* de los usuarios. Se menciona que dentro del 15 al 30% de personas no son capaces de producir señales EEG suficientemente robustas para ser útiles en un sistema BCI. Esto, nuevamente, introduce tiempos largos para la adquisición nuevos datos experimentales.
 
 Por otro lado, esfuerzos recientes en la síntesis de paradigmas similares [4], muestran avances prometedores al ofrecer un método de aumento de datos en base a redes generativas adversarias. Aunque con resultados mixtos en la comparación de desempeño dependiente de cada participante e independiente.
 
 ### 1.2.2 Formulación del Problema.
 
-El desarrollo de Interfaces Cerebro Máquina basados en el paradigma de Estímulos Visuales en Estadio Estacionario presenta tiempos de adquisición de datos prolongados que afectan el desempeño final de los interfaces en su clasificación de señales.
+El desarrollo de interfaces cerebro-computadora (BCI) basadas en el paradigma de Potenciales Evocados Visuales de Estado Estable (SSVEP) presenta tiempos de adquisición de datos prolongados que afectan el desempeño final de las interfaces en su clasificación de señales.
 
 #### 1.2.2.1 Formulación del Problema General
 
 ¿Cómo mejorar el desempeño de las BCI basadas en SSVEP ante la escasez de datos de entrenamiento derivada de los largos tiempos de adquisición ?
 
 #### 1.2.2.2 Formulación de los Problemas Específicos
-
-[[P08: Se mantiene transformers o se va por GANs Revisar el estado del arte que uso GANs, ver cómo entreno y proponer una arquitectura de transformers pequeña? o ir por difusión]]
 
 ¿Cómo diseñar e implementar un modelo generativo basado en Transformers capaz de sintetizar señales EEG correspondientes al paradigma SSVEP a partir de registros reales?
 
@@ -111,7 +111,7 @@ La generación de señales EEG sintéticas podría contribuir a reducir la depen
 
 #### 1.2.3.2 Alcances
 
-Se aborda el uso de bases de datos de acceso libre para la síntesis de señales EEG caracterizadas exclusivamente por el paradigma SSVEP para modelos de clasificación en base a datos de entrenamiento. Esto incluye el tipo de tratamiento que las señales van a ser expuestos, métodos de preprocesamiento de señales en tiempo y frecuencia, los clasificadores de frecuencia tales como: Clasificadores en base a PSD, TRCA y redes neuronales profundas como EEGNe y WaveNet. Comparados en referencia al uso de métodos adoptados por el estado del arte como  FBCCA.
+Se aborda el uso de bases de datos de acceso libre para la síntesis de señales EEG caracterizadas exclusivamente por el paradigma SSVEP para modelos de clasificación en base a datos de entrenamiento. Esto incluye el tipo de tratamiento que las señales van a ser expuestos, métodos de preprocesamiento de señales en tiempo y frecuencia, los clasificadores de frecuencia tales como: Clasificadores en base a PSD, TRCA y redes neuronales profundas como EEGNet y WaveNet. Comparados en referencia al uso de métodos adoptados por el estado del arte como  FBCCA.
 
 No se abordará la adquisición de nuevos datos de entrenamiento. Como delimitación preliminar, no se plantea desarrollar un sistema BCI clínico completo ni validar una aplicación médica. Tampoco se asumirá que la generación sintética permite reemplazar íntegramente la adquisición de señales reales. Estos límites deberán ajustarse al alcance definitivo de la tesis.
 
@@ -155,7 +155,7 @@ Las señales EEG presentan una naturaleza no estacionaria y pueden variar consid
 - **Densidad Espectral de Potencia (PSD):** permite analizar cómo se distribuye la potencia de una señal EEG en las distintas frecuencias.
 - **Transformada de Fourier de Tiempo Corto (STFT):** permite analizar la variación del contenido frecuencial de una señal a lo largo del tiempo.
 
-**Sistema Intencionalidad 10 -20**
+**Sistema Internacional 10-20**
 
 Es un sistema estandarizado para ubicar los electrodos sobre el cuero cabelludo durante el registro de señales EEG. Permite establecer posiciones reproducibles de los electrodos en función de las distancias entre referencias anatómicas de la cabeza. Es importante para identificar los canales cerebrales utilizados en la adquisición y análisis de señales SSVEP.
 
@@ -197,17 +197,17 @@ Es un sistema estandarizado para ubicar los electrodos sobre el cuero cabelludo 
 
 ## 4.4 Población y Muestra (cuando corresponda / si aplica).
 
-[Redacción correspondiente a 4.4 Población y Muestra]
-
-## 4.5 Tipo de Diseño.
-
 La investigación utilizará registros de señales EEG procedentes de bases de datos de acceso abierto correspondientes al paradigma SSVEP.
 
 Por su naturaleza, el estudio no contempla la captación directa de participantes ni la adquisición experimental de nuevas señales EEG. La unidad de análisis estará constituida por los registros y segmentos de señales EEG disponibles en las bases de datos seleccionadas.
 
-Se consideran inicialmente las bases de datos Benchmark y BETA de la Universidad de Tsinghua, cuya selección definitiva dependerá de la disponibilidad, calidad y compatibilidad de los registros con los objetivos de la investigación.
+Se utilizarán ambas bases de datos, Benchmark y BETA, de la Universidad de Tsinghua.
 
 La muestra estará conformada por los segmentos de señales EEG seleccionados de dichas bases de datos, considerando los participantes, canales, frecuencias de estímulo y ensayos disponibles.
+
+## 4.5 Tipo de Diseño.
+
+[Redacción correspondiente a 4.5 Tipo de Diseño]
 
 ## 4.6 Técnicas e Instrumentos de Recolección de Datos.
 
