@@ -1186,3 +1186,18 @@ Si un nuevo agente de IA o desarrollador asume la continuidad de este proyecto:
 3. **Mantener la Sincronía Espejo Dual y Seguridad Previa:** Comprobar que no existan archivos temporales de bloqueo `~$...`, crear `.backup.docx` antes de modificar y replicar exactamente cada cambio entre `TESIS_FINAL_IS_V_2024_025_GOMEZ_PANTALEON.docx` y `TESIS.md`.
 4. **Ejecutar los Auditores de Estilo y Consistencia:** Antes de finalizar cualquier turno, correr `python scripts/audit_style_grammar.py` (`0` comas Oxford, `0` guiones largos, `0` citas numéricas) y verificar ausencia de negritas inline en prosa corrida de Cap. 3–4, `0` signos `$` en `.docx`, orden alfabético estricto de `8. REFERENCIAS` y conteo íntegro de dibujos, tablas y campos `PAGEREF`.
 5. **Generar Commits Semánticos y Recordar Actualización en Word:** Confirmar cada hito de avance en Git con mensajes atómicos y descriptivos (`feat(...)`, `fix(...)`, `docs(...)`) sin rastrear `.pdf` ni `.backup.docx`, y recordar siempre al usuario presionar `Ctrl + E` → `F9` (*Actualizar toda la tabla*) al reabrir el archivo en Word.
+
+---
+
+## 12. Proyecto Activo Adicional: Plan de Tesis EEG/SSVEP (UNI, 2026)
+
+El repositorio aloja, en paralelo y **sin alterar** los artefactos de SipánGPT, el Plan de Tesis *"Aumento de datos EEG mediante modelos generativos basados en Transformers para mejorar la clasificación en BCI basadas en SSVEP ante la escasez de muestras de entrenamiento"* (UNI, FIIS, Unidad de Posgrado).
+
+* **Fuente original inmutable:** `../PLAN DE TESIS V1.pdf` (fuera del repositorio; no se modifica).
+* **Fuente de verdad editable:** `plan_tesis_eeg/PLAN_TESIS.md`, una transcripción literal palabra por palabra del PDF. El texto original no se corrige sin autorización expresa.
+* **Documento Word generado:** `plan_tesis_eeg/PLAN_TESIS_EEG_SSVEP.docx`, que **se regenera completo** con `python scripts/build_plan_tesis_docx.py`. A diferencia de la tesis SipánGPT (edición quirúrgica, sección 7.2), aquí el .docx nunca se edita a mano: se rellena el .md y se vuelve a generar, lo que garantiza la sincronía espejo por construcción. Antes de sobrescribir, el generador deja una copia `.backup.docx`.
+* **Convención de relleno:** `[[Pnn: ...]]` son las notas literales de los autores (resaltadas en amarillo en Word) y `[Redacción correspondiente a ...]` son las secciones vacías (resaltadas en gris). Rellenar significa reemplazar el marcador completo por la redacción final.
+* **Auditoría:** `python scripts/audit_style_grammar.py --perfil plan_eeg` lista los marcadores pendientes, verifica el espejo .md/.docx y aplica las reglas de la sección 7.7. Las citas numéricas `[n]` se reportan solo como advertencia hasta definir la norma de citación de la UNI.
+* **Hoja de trabajo:** `plan_tesis_eeg/PREGUNTAS_Y_PENDIENTES.md` reúne las decisiones abiertas (D1–D9), las notas P00–P08, las secciones vacías, las erratas detectadas pero no corregidas (E1–E18), los problemas de referencias y el orden de trabajo.
+* **Strict Boundary (7.1) aplica igual:** no redactar secciones del plan sin fuentes verificables ni autorización del usuario.
+

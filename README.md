@@ -200,3 +200,16 @@ python3 scripts/generate_cap4_figures.py --only-tanda10
 ## 📖 Guía para Agentes de Inteligencia Artificial
 
 Para instrucciones detalladas sobre arquitectura de código, OpenXML twips, directivas de redacción académica y lecciones aprendidas, consulte el archivo [agents.md](agents.md).
+
+---
+
+## Plan de Tesis EEG/SSVEP (UNI)
+
+Proyecto paralelo en `plan_tesis_eeg/`: transcripción literal de `PLAN DE TESIS V1.pdf`, lista para rellenarse.
+
+```bash
+python scripts/build_plan_tesis_docx.py                 # PLAN_TESIS.md -> PLAN_TESIS_EEG_SSVEP.docx
+python scripts/audit_style_grammar.py --perfil plan_eeg # pendientes + espejo + estilo
+```
+
+Las preguntas abiertas y las tareas están en `plan_tesis_eeg/PREGUNTAS_Y_PENDIENTES.md`.

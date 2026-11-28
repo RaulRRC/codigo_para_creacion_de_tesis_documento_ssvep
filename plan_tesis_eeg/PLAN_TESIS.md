@@ -1,0 +1,264 @@
+<!--
+  PLAN_TESIS.md — Transcripción literal (palabra por palabra) de "PLAN DE TESIS V1.pdf".
+  Fuente única de verdad del plan. El .docx se regenera con:
+      python scripts/build_plan_tesis_docx.py
+  Convenciones de relleno (NO alteran el texto original):
+    [[Pnn: ...]]                      Nota/pregunta de los autores tal como aparece en el PDF (en negrita).
+                                      Para rellenar: reemplazar el marcador completo por la redacción final.
+    [Redacción correspondiente a X]   Sección vacía en el PDF. Reemplazar por la redacción final.
+  Ver PREGUNTAS_Y_PENDIENTES.md para el detalle de cada marcador.
+-->
+
+::: portada
+UNIVERSIDAD NACIONAL DE INGENIERÍA
+PLAN DE TESIS
+UNIDAD DE POSGRADO FACULTAD DE INGENIERÍA INDUSTRIAL Y SISTEMAS ESCUELA DE POSGRADO
+{{LOGO}}
+PLAN DE TESIS
+*“Aumento de datos EEG mediante modelos generativos basados en Transformers para mejorar la clasificación en BCI basadas en SSVEP ante la escasez de muestras de entrenamiento”*
+ELABORADA POR :
+Raul Ricardo Rivera Castillo
+Kewin Rougelly Cuadros Claro
+Jhan Gomez
+Asesor: [[P00: Nombre del asesor]]
+LIMA, PERU
+2026
+:::
+
+::: indice
+CAPITULO I. PLANTEAMIENTO DEL PROBLEMA.
+1.1 Diagnostico
+1.2 Identificación y Descripción. del Problema de Estudio.
+1.2.1 Antecedentes Bibliográficos.
+1.2.2 Formulación del Problema.
+1.2.2.1 Formulación del Problema General
+1.2.2.2 Formulación de los Problemas Específicos
+1.2.3 Justificación y Alcances.
+1.2.3.1 Justificación
+1.2.3.2 Alcances
+CAPÍTULO II. OBJETIVOS
+2.1 Objetivo General.
+2.2 Objetivos Específicos.
+CAPÍTULO III. MARCO TEÓRICO
+3.1 Bases Teóricas.
+3.2 Definición de Términos
+CAPÍTULO IV. METODOLOGÍA
+4.1 Tipo de Investigación
+4.2 Nivel de Investigación
+4.3 Métodos de Trabajo.
+4.4 Población y Muestra (cuando corresponda / si aplica).
+4.5 Tipo de Diseño.
+4.6 Técnicas e Instrumentos de Recolección de Datos.
+4.7 Técnicas e Instrumentos de Análisis y Procesamiento de Datos.
+4.8 Etapas de Intervención del Estudio
+CAPÍTULO V. ADMINISTRACIÓN DEL PLAN DE TESIS
+5.1 Cronograma.
+5.2 Presupuesto.
+5.3 Financiamiento.
+REFERENCIAS
+ANEXOS
+:::
+
+# CAPÍTULO I. PLANTEAMIENTO DEL PROBLEMA.
+
+## 1.1 Diagnóstico
+
+Las interfaces cerebro- computador (BCI Brain-computer interface) permiten crear una comunicación entre la actividad cerebral y dispositivos externos mediante  procesamiento de señales electroencefalográficas(EEG). Entre los diferentes paradigmas utilizados para implementar estas interfaces se encuentran los potenciales evocados visuales de estado estable (SSVEP), los cuales se producen cuando una persona observa estímulos visuales que parpadean a frecuencias específicas, generando respuestas cerebrales que pueden ser identificadas y clasificadas mediante técnicas de procesamiento de señales y aprendizaje automático.
+
+El desarrollo de sistemas BCI basados en SSVEP requiere disponer de conjuntos de señales EEG que permitan entrenar y evaluar los modelos de clasificación. Sin embargo, la adquisición de estos registros implica realizar sesiones experimentales con participantes, preparar los equipos de medición y recopilar suficientes ensayos para obtener información representativa de las respuestas cerebrales. Este procedimiento demanda tiempo y recursos, además de estar condicionado por la variabilidad de las señales entre participantes y sesiones experimentales.
+
+## 1.2 Identificación y Descripción. del Problema de Estudio.
+
+La adquisición de señales EEG para entrenar modelos de clasificación SSVEP requiere sesiones experimentales con voluntarios, lo que demanda tiempo y recursos. Actualmente un investigador dedica una cantidad de tiempo de entre 10 - 45 [[P01: Agregar fuente o calcular en base a los articulos]] min por sujeto por sesión para la adquisición de datos. Esto ocasiona que la cantidad de datos disponibles sea limitada y el desempeño de los clasificadores sea atado al acceso de recursos del laboratorio para la búsqueda de participantes. Debido a esto, esfuerzos para el diseño de clasificadores ajenos al uso de datos de entrenamiento han sido desarrollados y  acogidos por el estado del arte como el FBCCA [[P02: Es el unico metodo?]]. Sin embargo estos se encuentran limitados en su capacidad de discernir frecuencias armónicas [[P03: Corroborar a otros metodos o especificar que solo es para FBCCA]] y limitan el uso de frecuencias para el paradigma SSVEP a un rango determinado por el investigador que puede o no ser restrictivo para la aplicación de uso del interfaz. Por otro lado, recientemente se ha empezado a dar uso de clasificadores en base a deep learning (EEGNet, WaveNet, [[P04: Completar la lista de metodos usados]] ) que se caracterizan por proponer una arquitectura de modelo que sea capaz de aprovechar las características temporales del SSVEP. Sin embargo son propensos a ser dependientes y exclusivos al grupo de sujetos de los cuales los datos fueron extraídos. [[P05: Buscar acerca de generalizacion y detalles con respecto a los metodos]]. Esto deja una brecha entre la capacidad de generalización disponible por el modelo y la cantidad de datos existentes. [[P06: Hablar de los metodos de aumento de datos clasicos]] [[P07: Hablar acerca de la ia generativa y su uso en generacion de datos extras]] Debido a esto, se requiere un método que pueda mejorar la generalización de los modelos mediante aumento de datos sintéticos frente técnicas de aumentos de datos clásicos.
+
+### 1.2.1 Antecedentes Bibliográficos.
+
+Según Riascos, et al [1] y Karikari, et al [2]. Existe la necesidad de trabajar con modelos de machine learning que puedan aprender de data pequeña. Usualmente experimentos de BCI y aplicaciones se limitan a sólo recolectar unas pocas muestras de datos para el entrenamiento de modelos. Asimismo la calibración resultante es tediosa y consume tiempo para el usuario.
+
+Asimismo, yadav et al [3]. Menciona que existe otro factor que afecta a los investigadores de BCI, el letrado de BCI de los usuarios. Se menciona que dentro del 15 al 30% de personas no son capaces de producir señales EEG suficientemente robustas para ser útiles en un sistema BCI. Esto, nuevamente, introduce tiempos largos para la adquisición nuevos datos experimentales.
+
+Por otro lado, esfuerzos recientes en la síntesis de paradigmas similares [4], muestran avances prometedores al ofrecer un método de aumento de datos en base a redes generativas adversarias. Aunque con resultados mixtos en la comparación de desempeño dependiente de cada participante e independiente.
+
+### 1.2.2 Formulación del Problema.
+
+El desarrollo de Interfaces Cerebro Máquina basados en el paradigma de Estímulos Visuales en Estadio Estacionario presenta tiempos de adquisición de datos prolongados que afectan el desempeño final de los interfaces en su clasificación de señales.
+
+#### 1.2.2.1 Formulación del Problema General
+
+¿Cómo mejorar el desempeño de las BCI basadas en SSVEP ante la escasez de datos de entrenamiento derivada de los largos tiempos de adquisición ?
+
+#### 1.2.2.2 Formulación de los Problemas Específicos
+
+[[P08: Se mantiene transformers o se va por GANs Revisar el estado del arte que uso GANs, ver cómo entreno y proponer una arquitectura de transformers pequeña? o ir por difusión]]
+
+¿Cómo diseñar e implementar un modelo generativo basado en Transformers capaz de sintetizar señales EEG correspondientes al paradigma SSVEP a partir de registros reales?
+
+¿En qué medida las señales EEG sintéticas generadas conservan las características estadísticas, temporales, espectrales y, cuando corresponda, espaciales de las señales EEG reales?
+
+¿Qué diferencias existen en el desempeño de los clasificadores SSVEP al utilizar conjuntos de entrenamiento sin aumento de datos, con métodos de aumento tradicionales y con señales sintéticas generadas mediante Transformers?
+
+¿Cómo varía el desempeño de los clasificadores SSVEP al incorporar señales sintéticas cuando se dispone de diferentes cantidades de datos EEG reales para el entrenamiento?
+
+### 1.2.3 Justificación y Alcances.
+
+#### 1.2.3.1 Justificación
+
+La investigación propone desarrollar un modelo generativo basado en Transformers aplicado a la síntesis de señales EEG correspondientes al paradigma SSVEP. El desarrollo permitirá explorar una arquitectura de inteligencia artificial orientada a modelar características temporales y potencialmente espaciales de las señales cerebrales, generando muestras sintéticas que puedan complementar los registros originales.
+
+El estudio permitirá analizar la capacidad de los modelos generativos basados en Transformers para reproducir características relevantes de señales EEG y determinar su utilidad como estrategia de aumento de datos.
+
+La generación de señales EEG sintéticas podría contribuir a reducir la dependencia exclusiva de nuevas sesiones de adquisición experimental durante el entrenamiento de clasificadores SSVEP.
+
+#### 1.2.3.2 Alcances
+
+Se aborda el uso de bases de datos de acceso libre para la síntesis de señales EEG caracterizadas exclusivamente por el paradigma SSVEP para modelos de clasificación en base a datos de entrenamiento. Esto incluye el tipo de tratamiento que las señales van a ser expuestos, métodos de preprocesamiento de señales en tiempo y frecuencia, los clasificadores de frecuencia tales como: Clasificadores en base a PSD, TRCA y redes neuronales profundas como EEGNe y WaveNet. Comparados en referencia al uso de métodos adoptados por el estado del arte como  FBCCA.
+
+No se abordará la adquisición de nuevos datos de entrenamiento. Como delimitación preliminar, no se plantea desarrollar un sistema BCI clínico completo ni validar una aplicación médica. Tampoco se asumirá que la generación sintética permite reemplazar íntegramente la adquisición de señales reales. Estos límites deberán ajustarse al alcance definitivo de la tesis.
+
+# CAPÍTULO II. OBJETIVOS
+
+## 2.1 Objetivo General.
+
+Desarrollar y evaluar un modelo basado en Transformers para generar señales EEG sintéticas y analizar su utilidad como aumento de datos en la clasificación SSVEP.
+
+## 2.2 Objetivos Específicos.
+
+- **OE1:** diseñar e implementar un modelo generativo basado en Transformers para sintetizar señales EEG del paradigma SSVEP.
+- **OE2:** evaluar la similitud entre señales sintéticas y reales mediante características estadísticas, temporales, espectrales y, cuando corresponda, espaciales.
+- **OE3:** comparar el desempeño de clasificadores SSVEP sin aumento, con aumento tradicional y con señales sintéticas del modelo propuesto.
+- **OE4:** analizar cómo varía el desempeño al incorporar señales sintéticas cuando la cantidad de datos reales es limitada.
+
+# CAPÍTULO III. MARCO TEÓRICO
+
+## 3.1 Bases Teóricas.
+
+**Interfaces cerebro-computadora (BCI)**
+
+Las interfaces cerebro-computadora (Brain-Computer Interfaces, BCI) son sistemas que permiten establecer una comunicación directa entre la actividad cerebral y dispositivos externos, sin requerir necesariamente la intervención de los mecanismos motores convencionales. Para ello, estos sistemas utilizan técnicas de adquisición y procesamiento de señales cerebrales, permitiendo identificar patrones asociados a determinadas actividades o respuestas neuronales.
+
+**Señales electroencefalográficas (EEG)**
+
+La electroencefalografía permite registrar la actividad eléctrica cerebral mediante electrodos distribuidos sobre el cuero cabelludo. Las señales obtenidas presentan características temporales y espectrales que permiten analizar diferentes patrones de actividad neuronal.
+
+Las señales EEG presentan una naturaleza no estacionaria y pueden variar considerablemente entre individuos y sesiones de adquisición. Asimismo, pueden verse afectadas por artefactos fisiológicos y ambientales, como movimientos oculares, actividad muscular e interferencias eléctricas.
+
+**Preprocesamiento de señales EEG**
+
+- **Selección de canales:** identificación de electrodos relevantes para el registro de respuestas SSVEP, considerando principalmente las regiones occipitales y parietales.
+- **Filtrado pasa-banda:** reducción de componentes frecuenciales que no resultan relevantes para el análisis.
+- **Filtrado notch:** atenuación de interferencias eléctricas asociadas a la frecuencia de alimentación.
+- **Segmentación temporal:** división de las señales continuas en ventanas correspondientes a los ensayos experimentales.
+- **Normalización:** transformación de los valores de las señales para facilitar el entrenamiento del modelo generativo.
+
+**Análisis de señales EEG en el dominio de la frecuencia**
+
+- **Densidad Espectral de Potencia (PSD):** permite analizar cómo se distribuye la potencia de una señal EEG en las distintas frecuencias.
+- **Transformada de Fourier de Tiempo Corto (STFT):** permite analizar la variación del contenido frecuencial de una señal a lo largo del tiempo.
+
+**Sistema Intencionalidad 10 -20**
+
+Es un sistema estandarizado para ubicar los electrodos sobre el cuero cabelludo durante el registro de señales EEG. Permite establecer posiciones reproducibles de los electrodos en función de las distancias entre referencias anatómicas de la cabeza. Es importante para identificar los canales cerebrales utilizados en la adquisición y análisis de señales SSVEP.
+
+**Densidad Espectral de potencia**
+
+[Redacción correspondiente a 3.1 Bases Teóricas – Densidad Espectral de potencia]
+
+**Transformada corta de fourier**
+
+[Redacción correspondiente a 3.1 Bases Teóricas – Transformada corta de fourier]
+
+## 3.2 Definición de Términos
+
+**1. SSVEP (Steady-State Visual Evoked Potentials – Potenciales Evocados Visuales de Estado Estable):** Son respuestas eléctricas del cerebro que se producen cuando una persona observa un estímulo visual que parpadea a una frecuencia constante.
+
+**2. LDA (Linear Discriminant Analysis – Análisis Discriminante Lineal):** Es un método de clasificación supervisada que busca encontrar una combinación lineal de características que permita separar diferentes clases de datos.
+
+**3. CCA (Canonical Correlation Analysis – Análisis de Correlación Canónica):** Es un método estadístico que permite medir la relación entre dos conjuntos de variables mediante la identificación de combinaciones lineales que maximizan su correlación.
+
+**4. FBCCA (Filter Bank Canonical Correlation Analysis – Análisis de Correlación Canónica mediante Banco de Filtros):** Es una extensión del método CCA que emplea un conjunto de filtros pasa-banda para analizar diferentes rangos de frecuencia de las señales EEG. Cada banda permite evaluar componentes fundamentales y armónicos de las respuestas SSVEP. Posteriormente, los resultados de las diferentes bandas se combinan para mejorar la identificación de la frecuencia de estimulación visual.
+
+**5. STFT (Short-Time Fourier Transform – Transformada de Fourier de Tiempo Corto):** Es una técnica de análisis tiempo-frecuencia que permite estudiar cómo varía el contenido frecuencial de una señal a lo largo del tiempo. Para ello, divide la señal en segmentos temporales mediante una ventana y calcula la transformada de Fourier en cada segmento.
+
+**6. PSD (Power Spectral Density – Densidad Espectral de Potencia):** Es una representación que describe cómo se distribuye la potencia de una señal en función de la frecuencia. En el análisis de señales EEG, permite identificar las frecuencias que concentran mayor potencia, así como los picos espectrales asociados a la frecuencia fundamental de estimulación SSVEP y sus armónicos. Se utiliza tanto para caracterizar las señales como para evaluar las propiedades espectrales de las señales sintéticas generadas.
+
+# CAPÍTULO IV. METODOLOGÍA
+
+## 4.1 Tipo de Investigación
+
+[Redacción correspondiente a 4.1 Tipo de Investigación]
+
+## 4.2 Nivel de Investigación
+
+[Redacción correspondiente a 4.2 Nivel de Investigación]
+
+## 4.3 Métodos de Trabajo.
+
+[Redacción correspondiente a 4.3 Métodos de Trabajo]
+
+## 4.4 Población y Muestra (cuando corresponda / si aplica).
+
+[Redacción correspondiente a 4.4 Población y Muestra]
+
+## 4.5 Tipo de Diseño.
+
+La investigación utilizará registros de señales EEG procedentes de bases de datos de acceso abierto correspondientes al paradigma SSVEP.
+
+Por su naturaleza, el estudio no contempla la captación directa de participantes ni la adquisición experimental de nuevas señales EEG. La unidad de análisis estará constituida por los registros y segmentos de señales EEG disponibles en las bases de datos seleccionadas.
+
+Se consideran inicialmente las bases de datos Benchmark y BETA de la Universidad de Tsinghua, cuya selección definitiva dependerá de la disponibilidad, calidad y compatibilidad de los registros con los objetivos de la investigación.
+
+La muestra estará conformada por los segmentos de señales EEG seleccionados de dichas bases de datos, considerando los participantes, canales, frecuencias de estímulo y ensayos disponibles.
+
+## 4.6 Técnicas e Instrumentos de Recolección de Datos.
+
+[Redacción correspondiente a 4.6 Técnicas e Instrumentos de Recolección de Datos]
+
+## 4.7 Técnicas e Instrumentos de Análisis y Procesamiento de Datos.
+
+[Redacción correspondiente a 4.7 Técnicas e Instrumentos de Análisis y Procesamiento de Datos]
+
+## 4.8 Etapas de Intervención del Estudio
+
+La intervención experimental se desarrollará siguiendo una secuencia de seis etapas:
+
+- **Comprensión del problema y de los datos**
+  Revisión bibliográfica, análisis exploratorio y selección de bases EEG.
+- **Preparación de datos**
+  Preprocesamiento, segmentación, normalización y particionamiento.
+- **Diseño y entrenamiento**
+  Implementación del Transformer y generación de señales sintéticas.
+- **Evaluación de calidad**
+  Comparación estadística, temporal y espectral entre señales reales y sintéticas.
+- **Evaluación experimental**
+  Comparación de clasificadores y estrategias de aumento bajo diferentes cantidades de datos.
+- **Análisis y cierre**
+  Evaluación estadística, discusión, conclusiones y documentación.
+
+Las etapas tendrán una relación secuencial, de manera que los productos de cada fase constituyan las entradas para las siguientes. Sin embargo, se contemplarán iteraciones de retroalimentación entre el entrenamiento del modelo y la evaluación de las señales sintéticas, así como ajustes derivados de los resultados de clasificación.
+
+# CAPÍTULO V. ADMINISTRACIÓN DEL PLAN DE TESIS
+
+## 5.1 Cronograma.
+
+[Redacción correspondiente a 5.1 Cronograma]
+
+## 5.2 Presupuesto.
+
+[Redacción correspondiente a 5.2 Presupuesto]
+
+## 5.3 Financiamiento.
+
+[Redacción correspondiente a 5.3 Financiamiento]
+
+# REFERENCIAS
+
+::: referencias
+[1] https://www.esann.org/sites/default/files/proceedings/2024/ES2024-4.pdf
+[2] https://sci-net.xyz/10.1007/s12551-023-01138-6
+[3] https://sci-net.xyz/10.1007/s11042-023-15653-x
+[4] https://ieeexplore-ieee-org.uni.lookproxy.com/abstract/document/9385317
+:::
+
+# ANEXOS
+
+[Redacción correspondiente a ANEXOS]

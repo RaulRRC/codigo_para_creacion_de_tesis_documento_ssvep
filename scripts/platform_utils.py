@@ -13,6 +13,17 @@ from typing import Optional
 DOCUMENT_DEFAULT_NAME = "TESIS_FINAL_IS_V_2024_025_GOMEZ_PANTALEON.docx"
 MARKDOWN_DEFAULT_NAME = "TESIS.md"
 
+# Plan de Tesis EEG/SSVEP (UNI): el .md es la fuente de verdad y el .docx se genera
+# con scripts/build_plan_tesis_docx.py (rutas relativas a la raíz del repositorio).
+PLAN_MARKDOWN_NAME = "plan_tesis_eeg/PLAN_TESIS.md"
+PLAN_DOCX_NAME = "plan_tesis_eeg/PLAN_TESIS_EEG_SSVEP.docx"
+
+# Perfiles documentales disponibles: nombre -> (docx, markdown)
+PERFILES = {
+    "sipangpt": (DOCUMENT_DEFAULT_NAME, MARKDOWN_DEFAULT_NAME),
+    "plan_eeg": (PLAN_DOCX_NAME, PLAN_MARKDOWN_NAME),
+}
+
 def get_platform_name() -> str:
     """Retorna el nombre del sistema operativo ('Darwin' = macOS, 'Windows' = Windows, 'Linux' = Linux)."""
     return platform.system()
