@@ -30,6 +30,7 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | D10 | Protocolo de evaluación | **Entre sujetos, con validación cruzada de 5 grupos de sujetos** (*leave-one-group-out*), asignados al azar en cada base. El generador y los aumentos se ajustan solo con los sujetos de entrenamiento de cada iteración. Redactado en 4.5. |
 | D12 | Escasez (OE4) | **Eje A, todos los niveles:** de 1 a 6 bloques por sujeto de entrenamiento en Benchmark y de 1 a 4 en BETA (verificar; P10). |
 | D13 | Proporción de aumento | **r = 1** (una señal aumentada por cada señal real), igual para la traslación y para el Transformer. Sin análisis de sensibilidad. |
+| D15 | Duración de ventanas en BETA | **Todas las ventanas se recortan a la duración del ensayo más corto** (2 s según S1–S15 (verificar; P11)). Los grupos se asignan al azar sin estratificar. Redactado en 4.5. |
 | D14 | Repeticiones | **3 semillas por nivel**, promediadas por sujeto antes de calcular la media ± DE entre sujetos. |
 | D11 | FBCCA | **Línea base del estado del arte:** no se entrena, así que se evalúa una vez por sujeto de prueba y no depende del aumento. |
 | - | Enlaces de referencias | **Se mantienen como están**; se cambiarán por enlaces oficiales más adelante. |
@@ -39,7 +40,6 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | # | Pregunta | Afecta a |
 |---|---|---|
 | Q2b | **Otras métricas de generación** (por investigar): candidatas a evaluar (verificar), como la correlación temporal real/sintético, la distancia entre PSD medias, la SNR en armónicos, la visualización t-SNE/UMAP y *train-on-synthetic-test-on-real* (TSTR). | OE2, 4.7 |
-| Q8 | **¿Se estratifican los grupos de BETA?** En BETA la duración del estímulo cambia según el sujeto (2 s en S1–S15 y 3 s en S16–S70 (verificar)). Con una asignación puramente aleatoria, un grupo podría concentrar sujetos de 2 s. Opción: repartir esos 15 sujetos de forma equilibrada (3 por grupo) y recortar todas las ventanas a la misma duración. | 4.5, 4.7 |
 | Q6 | **¿Hipótesis y variables?** El plan no las tiene; confirmar si la guía de la UNI las exige. | Estructura |
 
 > **Nota sobre la traslación en el tiempo (D7):** al desplazar la ventana también cambia la fase
@@ -60,6 +60,7 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | P05 | 1.2 | Buscar acerca de generalizacion y detalles con respecto a los metodos | Evidencia de la caída de exactitud entre sujetos (*cross-subject*) frente a dentro de sujeto (*within-subject*). |
 | P06 | 1.2 | Hablar de los metodos de aumento de datos clasicos | Un párrafo sobre **traslación en el tiempo** (D7), con su cita IEEE. |
 | P09 | 4.5 | Agregar referencia IEEE de la fórmula del ITR | Citar la fuente original de la fórmula del ITR (la de Wolpaw et al. es la habitual (verificar)) y añadirla a REFERENCIAS. |
+| P11 | 4.5 | Verificar en el artículo original de BETA la duración de la estimulación… | Confirmar las duraciones por grupo de participantes y escribir la duración de ventana resultante (p. ej. "2 s"). Decidir si Benchmark usa esa misma duración para que ambas bases sean comparables. |
 | P10 | 4.5 | Verificar el número de bloques por sujeto de Benchmark y BETA en sus artículos originales y agregar sus referencias IEEE | Confirmar 6 y 4 bloques (y 35 y 70 sujetos) y añadir ambas referencias a REFERENCIAS. |
 | P07 | 1.2 | Hablar acerca de la ia generativa y su uso en generacion de datos extras | Un párrafo sobre modelos generativos para EEG sintético (GAN, VAE, difusión, Transformers) enlazado con [4], que conduzca a la elección de Transformers (D1). |
 
@@ -133,12 +134,13 @@ Resueltos: P03 (se eliminó la afirmación sobre las armónicas en FBCCA) y P08 
 | 28/11/2026 | 4.5 | "variando la cantidad de datos reales disponibles para el entrenamiento [[P10…]]" | "variando el número de bloques de registro utilizados de cada sujeto de entrenamiento… El sujeto de prueba se evalúa siempre con la totalidad de sus bloques [[P10…]]" (eje A) |
 | 28/11/2026 | 4.5 | "validación cruzada dejando un sujeto fuera (*leave-one-subject-out*, LOSO)…" | "validación cruzada dejando un grupo de sujetos fuera (*leave-one-group-out*)… cinco grupos disjuntos…" |
 | 28/11/2026 | 4.5 | P10 sobre niveles, r y semillas | Niveles 1–6 (Benchmark) y 1–4 (BETA), proporción 1:1, tres semillas promediadas por sujeto; el nuevo P10 solo pide verificar el número de bloques y citar las bases |
+| 28/11/2026 | 4.5 | (sin texto) | Nuevo párrafo: en BETA todas las ventanas se recortan a la duración del ensayo más corto (P11) |
 
 ---
 
 ## H. Qué se tiene que hacer (orden sugerido)
 
-1. Responder Q8 (estratificación de BETA), cerrar P09 y P10 con sus referencias e investigar Q2b: cierran 4.5 y definen 4.7.
+1. Cerrar P09, P10 y P11 con sus referencias e investigar Q2b: cierran 4.5 y definen 4.7.
 2. Conseguir los PDF de [1]–[4] y de las fuentes de Benchmark, BETA, FBCCA, TRCA, EEGNet y WaveNet en la carpeta de evidencias.
 3. Cerrar P01, P02 y P04–P07 en 1.2 con citas IEEE.
 4. Redactar 4.1, 4.2, 4.3, 4.5, 4.6 y 4.7.
