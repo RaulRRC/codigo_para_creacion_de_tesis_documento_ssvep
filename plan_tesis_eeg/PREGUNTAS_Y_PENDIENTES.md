@@ -24,7 +24,7 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | D4 | Asesor | **Se deja sin completar** (marcador P00 en la portada). |
 | D5 | Bases de datos | **Ambas: Benchmark y BETA** (Universidad de Tsinghua). |
 | D6 | Clasificadores | **Los del texto:** clasificador basado en PSD, TRCA, EEGNet y WaveNet, con FBCCA como referencia del estado del arte. |
-| D7 | Aumentos clásicos | **Solo traslación en el tiempo, implementada como segmentación por ventana deslizante** (*sliding-window segmentation*) dentro del periodo de estimulación; por cada ensayo real se elige al azar una de las ventanas desplazadas (proporción 1:1). La inversión temporal **se descartó** porque invierte la fase del SSVEP. Redactado en 4.7. |
+| D7 | Aumentos clásicos | **Solo traslación en el tiempo, implementada como segmentación por ventana deslizante** (*sliding-window segmentation*) dentro del periodo de estimulación, con **ventana de 2 s y paso de 0,2 s (50 muestras)**: 15 ventanas desplazadas por ensayo en Benchmark y 5 en BETA S16–S70; por cada ensayo real se elige al azar una de las ventanas desplazadas (proporción 1:1). La inversión temporal **se descartó** porque invierte la fase del SSVEP. Redactado en 4.7. |
 | D8 | Métricas de clasificación | **Exactitud (*accuracy*) media ± desviación estándar entre sujetos e ITR** (bits/min). |
 | D9 | Métricas de generación | **PSD y SNR**, más otras que aún se están investigando. |
 | D10 | Protocolo de evaluación | **Entre sujetos, con validación cruzada de 5 grupos de sujetos** (*leave-one-group-out*), asignados al azar en cada base. El generador y los aumentos se ajustan solo con los sujetos de entrenamiento de cada iteración. Redactado en 4.5. |
@@ -38,6 +38,7 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | D20 | Generador condicionado | **Confirmado:** el Transformer se entrena condicionado a la frecuencia de estimulación, para que cada señal sintética tenga etiqueta. Redactado en 4.7. |
 | D21 | Tiempo T del ITR | **T = 2 s + 0,55 s = 2,55 s en ambas bases.** [6] adopta los 0,55 s "according to the previous studies (Chen et al., 2015b; Wang et al., 2017)", y Wang et al. 2017 es Benchmark [5]: el valor es el mismo y no hace falta promediar. Pendiente: confirmarlo en el PDF de [5], que no está en `Papers/`. |
 | D22 | Filtrado y normalización | **Pasa-banda de 5 a 100 Hz** (por debajo de los 125 Hz de Nyquist a 250 Hz), **notch de 50 Hz** (red eléctrica del lugar de registro; ambas bases ya traían un notch de 50 Hz [6], [8]) y **z-score por canal de cada ensayo**, con la media y la DE de la propia ventana (sin información de otros sujetos). Redactado en 4.7. |
+| D23 | BETA S1–S15 | **Solo como sujetos de prueba:** nunca se entrenan ni se aumentan. Los 5 grupos de BETA se forman con S16–S70 (11 sujetos por grupo) y S1–S15 se evalúan en cada una de las 5 iteraciones; sus resultados se promedian entre iteraciones. Redactado en 4.5 y 4.7. |
 | D14 | Repeticiones | **3 semillas por nivel**, promediadas por sujeto antes de calcular la media ± DE entre sujetos. |
 | D11 | FBCCA | **Línea base del estado del arte:** no se entrena, así que se evalúa una vez por sujeto de prueba y no depende del aumento. |
 | - | Enlaces de referencias | **Se mantienen como están**; se cambiarán por enlaces oficiales más adelante. |
@@ -68,12 +69,11 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | P06 | 1.2 | Hablar de los metodos de aumento de datos clasicos | Un párrafo sobre **traslación en el tiempo** (D7), con su cita IEEE. |
 | P07 | 1.2 | Hablar acerca de la ia generativa y su uso en generacion de datos extras | Un párrafo sobre modelos generativos para EEG sintético (GAN, VAE, difusión, Transformers) enlazado con [4], que conduzca a la elección de Transformers (D1). |
 
-| P13 | 4.7 Aumento | Definir el paso de deslizamiento y el tratamiento de los participantes S1 a S15 de BETA… | Ventanas de 2 s posibles dentro del estímulo: Benchmark tiene 3 s de margen (5 s de estímulo), BETA S16–S70 tiene 1 s y **BETA S1–S15 tiene 0 s**. Para S1–S15 hay tres opciones: (a) no aplicarles el aumento tradicional, (b) extender la ventana a los 0,5 s posteriores, que según [6] pueden contener SSVEP, o (c) excluirlos del estudio. Falta también el paso (p. ej. 0,1 s = 25 muestras a 250 Hz). |
 | P14 | 4.7 Evaluación OE2 | Completar las métricas adicionales de similitud estadística, temporal y espacial | **Por definir** (Q2b). |
 | P15 | 4.7 Análisis estadístico | Confirmar la prueba estadística definitiva y el nivel de significancia | **Provisional: ANOVA de medidas repetidas** (como [6]). Falta el nivel de significancia (p. ej. 0,05) y la prueba *post hoc*. |
 | P16 | 4.7 Herramientas | Especificar las bibliotecas, sus versiones y el hardware de cómputo (GPU) | Se completa al iniciar la implementación; alimenta 5.2. |
 
-Resueltos: P12 (filtro 5–100 Hz, notch de 50 Hz y z-score por canal), P03 (se eliminó la afirmación sobre las armónicas en FBCCA), P08 (D1: Transformers), P09 (ITR: Wolpaw et al. [7]), P10 (bloques: Benchmark [5] y BETA [6]) y P11 (ventana de 2 s).
+Resueltos: P13 (ventana deslizante con paso de 0,2 s; BETA S1–S15 solo como prueba), P12 (filtro 5–100 Hz, notch de 50 Hz y z-score por canal), P03 (se eliminó la afirmación sobre las armónicas en FBCCA), P08 (D1: Transformers), P09 (ITR: Wolpaw et al. [7]), P10 (bloques: Benchmark [5] y BETA [6]) y P11 (ventana de 2 s).
 
 ---
 
@@ -162,12 +162,14 @@ Resueltos: P12 (filtro 5–100 Hz, notch de 50 Hz y z-score por canal), P03 (se 
 | 28/11/2026 | 4.7 | "pruebas estadísticas para muestras relacionadas [[P15…]]" | "ANOVA de medidas repetidas [[P15: Confirmar la prueba estadística definitiva…]]" |
 | 28/11/2026 | 4.7 | "una copia mediante traslación en el tiempo… [[P13: Definir el desplazamiento máximo…]]" | Segmentación por ventana deslizante dentro del estímulo; una ventana elegida al azar por ensayo real (1:1); P13 reformulado |
 | 28/11/2026 | 4.7 | "cada canal se normalizará mediante z-score…" | "cada canal de cada ensayo… calculados sobre la propia ventana…" |
+| 28/11/2026 | 4.5 | (sin texto) | Nuevo párrafo: BETA S1–S15 no se entrenan; los 5 grupos se forman con S16–S70 y S1–S15 se evalúan en cada iteración |
+| 28/11/2026 | 4.7 | "…un paso fijo… [[P13…]]" | Paso de 0,2 s (50 muestras): 15 ventanas en Benchmark y 5 en BETA S16–S70; S1–S15 no se aumentan |
 
 ---
 
 ## H. Qué se tiene que hacer (orden sugerido)
 
-1. Cerrar P13 (paso de deslizamiento y BETA S1–S15) y, cuando se definan, P14 y P15 en 4.7.
+1. Cuando se definan, cerrar P14 (métricas de generación) y P15 (prueba estadística definitiva) en 4.7.
 2. Conseguir los PDF de [1]–[4] y de las fuentes de Benchmark, BETA, FBCCA, TRCA, EEGNet y WaveNet en la carpeta de evidencias.
 3. Cerrar P01, P02 y P04–P07 en 1.2 con citas IEEE.
 4. Redactar 4.1, 4.2 y 4.3.
