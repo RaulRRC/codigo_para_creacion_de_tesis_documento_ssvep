@@ -201,7 +201,7 @@ La investigación utilizará registros de señales EEG procedentes de bases de d
 
 Por su naturaleza, el estudio no contempla la captación directa de participantes ni la adquisición experimental de nuevas señales EEG. La unidad de análisis estará constituida por los registros y segmentos de señales EEG disponibles en las bases de datos seleccionadas.
 
-Se utilizarán ambas bases de datos, Benchmark y BETA, de la Universidad de Tsinghua.
+Se utilizarán ambas bases de datos, Benchmark [5] y BETA [6], de la Universidad de Tsinghua.
 
 La muestra estará conformada por los segmentos de señales EEG seleccionados de dichas bases de datos, considerando los participantes, canales, frecuencias de estímulo y ensayos disponibles.
 
@@ -217,15 +217,15 @@ Cada condición se evalúa con los clasificadores basados en PSD, TRCA, EEGNet y
 
 La evaluación se realizará entre sujetos (*cross-subject*) mediante validación cruzada dejando un grupo de sujetos fuera (*leave-one-group-out*). Los participantes de cada base de datos se asignarán aleatoriamente a cinco grupos disjuntos. En cada iteración, la totalidad de los registros de los participantes de un grupo se reserva como conjunto de prueba y los registros de los participantes de los cuatro grupos restantes conforman el conjunto de entrenamiento. El procedimiento se repite hasta que cada grupo haya sido utilizado una vez como conjunto de prueba, de modo que el desempeño se mide siempre sobre sujetos cuyas señales no fueron vistas durante el entrenamiento.
 
-Dado que en la base BETA la duración de la estimulación varía entre participantes, todas las ventanas de análisis de dicha base se recortarán a una misma duración, correspondiente a la del ensayo más corto. De este modo, todos los sujetos aportan segmentos de igual longitud y la asignación aleatoria a los grupos no introduce diferencias de duración entre los conjuntos de entrenamiento y de prueba [[P11: Verificar en el artículo original de BETA la duración de la estimulación de cada grupo de participantes e indicar la duración de ventana resultante]].
+Dado que en la base BETA la duración de la estimulación varía entre participantes (2 s para los participantes S1 a S15 y 3 s para los participantes S16 a S70) [6], las ventanas de análisis de ambas bases de datos se recortarán a una misma duración de 2 s, correspondiente a la del ensayo más corto. De este modo, todos los sujetos aportan segmentos de igual longitud y la asignación aleatoria a los grupos no introduce diferencias de duración entre los conjuntos de entrenamiento y de prueba. Asimismo, al aplicar la misma duración a Benchmark, cuya estimulación dura 5 s [5], los resultados de ambas bases de datos serán directamente comparables.
 
 Para evitar la filtración de información entre conjuntos, el entrenamiento del modelo generativo, la aplicación de los aumentos tradicionales y el ajuste de hiperparámetros se realizarán exclusivamente con los datos de entrenamiento de cada iteración. Los registros de los sujetos de prueba no intervienen en la generación de señales sintéticas ni en ninguna decisión de modelado.
 
 El método FBCCA se empleará como referencia de comparación del estado del arte. Al no requerir datos de entrenamiento, su desempeño no depende de la estrategia de aumento, por lo que se evalúa una única vez sobre cada sujeto de prueba y constituye la línea base frente a la cual se contrastan los clasificadores entrenados en las tres condiciones experimentales.
 
-El desempeño de cada clasificador se reportará mediante la exactitud (*accuracy*), expresada como la media y la desviación estándar entre los sujetos de prueba, así como la tasa de transferencia de información (*Information Transfer Rate*, ITR), expresada en bits por minuto y calculada a partir de la exactitud, el número de objetivos de estimulación y la duración de la ventana de análisis [[P09: Agregar referencia IEEE de la fórmula del ITR]].
+El desempeño de cada clasificador se reportará mediante la exactitud (*accuracy*), expresada como la media y la desviación estándar entre los sujetos de prueba, así como la tasa de transferencia de información (*Information Transfer Rate*, ITR), expresada en bits por minuto y calculada a partir de la exactitud, el número de objetivos de estimulación y la duración de la ventana de análisis [7].
 
-Para analizar el efecto de la escasez de datos (OE4), el protocolo anterior se repetirá variando el número de bloques de registro utilizados de cada sujeto de entrenamiento, lo que equivale a simular sesiones de calibración de menor duración. Los sujetos de prueba se evalúan siempre con la totalidad de sus bloques. Se considerarán todos los niveles posibles: de uno a seis bloques por sujeto en Benchmark y de uno a cuatro bloques por sujeto en BETA [[P10: Verificar el número de bloques por sujeto de Benchmark y BETA en sus artículos originales y agregar sus referencias IEEE]].
+Para analizar el efecto de la escasez de datos (OE4), el protocolo anterior se repetirá variando el número de bloques de registro utilizados de cada sujeto de entrenamiento, lo que equivale a simular sesiones de calibración de menor duración. Los sujetos de prueba se evalúan siempre con la totalidad de sus bloques. Se considerarán todos los niveles posibles: de uno a seis bloques por sujeto en Benchmark [5] y de uno a cuatro bloques por sujeto en BETA [6].
 
 En las condiciones con aumento se añadirá una señal aumentada por cada señal real de entrenamiento (proporción 1:1), de modo que la traslación en el tiempo y el modelo generativo se comparen con la misma cantidad de datos. Cada nivel se repetirá con tres semillas aleatorias, que determinan los bloques conservados, la inicialización de los modelos y el muestreo del generador. Los resultados de las tres semillas se promediarán por sujeto antes de calcular la media y la desviación estándar entre sujetos.
 
@@ -277,6 +277,9 @@ Las etapas tendrán una relación secuencial, de manera que los productos de cad
 [2] https://sci-net.xyz/10.1007/s12551-023-01138-6
 [3] https://sci-net.xyz/10.1007/s11042-023-15653-x
 [4] https://ieeexplore-ieee-org.uni.lookproxy.com/abstract/document/9385317
+[5] Y. Wang, X. Chen, X. Gao, and S. Gao, "A benchmark dataset for SSVEP-based brain–computer interfaces," *IEEE Trans. Neural Syst. Rehabil. Eng.*, vol. 25, pp. 1746–1752, 2017, doi: 10.1109/TNSRE.2016.2627556.
+[6] B. Liu, X. Huang, Y. Wang, X. Chen, and X. Gao, "BETA: A large benchmark database toward SSVEP-BCI application," *Front. Neurosci.*, vol. 14, Art. no. 627, 2020, doi: 10.3389/fnins.2020.00627.
+[7] J. R. Wolpaw, N. Birbaumer, D. J. McFarland, G. Pfurtscheller, and T. M. Vaughan, "Brain–computer interfaces for communication and control," *Clin. Neurophysiol.*, vol. 113, pp. 767–791, 2002, doi: 10.1016/S1388-2457(02)00057-3.
 :::
 
 # ANEXOS

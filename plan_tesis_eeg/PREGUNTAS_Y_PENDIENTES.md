@@ -28,9 +28,9 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | D8 | Métricas de clasificación | **Exactitud (*accuracy*) media ± desviación estándar entre sujetos e ITR** (bits/min). |
 | D9 | Métricas de generación | **PSD y SNR**, más otras que aún se están investigando. |
 | D10 | Protocolo de evaluación | **Entre sujetos, con validación cruzada de 5 grupos de sujetos** (*leave-one-group-out*), asignados al azar en cada base. El generador y los aumentos se ajustan solo con los sujetos de entrenamiento de cada iteración. Redactado en 4.5. |
-| D12 | Escasez (OE4) | **Eje A, todos los niveles:** de 1 a 6 bloques por sujeto de entrenamiento en Benchmark y de 1 a 4 en BETA (verificar; P10). |
+| D12 | Escasez (OE4) | **Eje A, todos los niveles:** de 1 a 6 bloques por sujeto de entrenamiento en Benchmark y de 1 a 4 en BETA (verificado: Readme de Benchmark y [6]). |
 | D13 | Proporción de aumento | **r = 1** (una señal aumentada por cada señal real), igual para la traslación y para el Transformer. Sin análisis de sensibilidad. |
-| D15 | Duración de ventanas en BETA | **Todas las ventanas se recortan a la duración del ensayo más corto** (2 s según S1–S15 (verificar; P11)). Los grupos se asignan al azar sin estratificar. Redactado en 4.5. |
+| D15 | Duración de ventanas | **Ventanas de 2 s en ambas bases** (duración mínima de BETA, S1–S15; verificado en [6]). Benchmark (5 s) se recorta igual, de modo que las dos bases sean comparables. Los grupos se asignan al azar sin estratificar. Redactado en 4.5. |
 | D14 | Repeticiones | **3 semillas por nivel**, promediadas por sujeto antes de calcular la media ± DE entre sujetos. |
 | D11 | FBCCA | **Línea base del estado del arte:** no se entrena, así que se evalúa una vez por sujeto de prueba y no depende del aumento. |
 | - | Enlaces de referencias | **Se mantienen como están**; se cambiarán por enlaces oficiales más adelante. |
@@ -40,6 +40,9 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | # | Pregunta | Afecta a |
 |---|---|---|
 | Q2b | **Otras métricas de generación** (por investigar): candidatas a evaluar (verificar), como la correlación temporal real/sintético, la distancia entre PSD medias, la SNR en armónicos, la visualización t-SNE/UMAP y *train-on-synthetic-test-on-real* (TSTR). | OE2, 4.7 |
+| Q9 | **Sistema de electrodos.** BETA se registró con el **sistema internacional 10-10** [6], pero 3.1 describe solo el 10-20. ¿Se añade una mención al 10-10 (extensión de mayor densidad del 10-20)? | 3.1 |
+| Q10 | **Autoría de Benchmark.** El texto dice "bases de datos… de la Universidad de Tsinghua". Ambas se descargan del sitio del laboratorio BCI de Tsinghua, pero Benchmark [5] tiene autores de la Academia China de Ciencias. ¿Se precisa como "publicadas por el laboratorio BCI de la Universidad de Tsinghua"? | 4.4 |
+| Q11 | **Inicio de la ventana de 2 s.** Falta fijar si la ventana empieza en el inicio del estímulo o con un desfase de latencia visual (habitual en la literatura SSVEP; verificar valor y fuente). | 4.5, 4.7 |
 | Q6 | **¿Hipótesis y variables?** El plan no las tiene; confirmar si la guía de la UNI las exige. | Estructura |
 
 > **Nota sobre la traslación en el tiempo (D7):** al desplazar la ventana también cambia la fase
@@ -59,12 +62,9 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | P04 | 1.2 | Completar la lista de metodos usados | Candidatos (verificar): EEGNet, CCNN, ConvCA, la DNN de Guney et al., SSVEPformer. Confirmar con fuente el uso de **WaveNet** como *clasificador* SSVEP (originalmente es un modelo generativo de audio). |
 | P05 | 1.2 | Buscar acerca de generalizacion y detalles con respecto a los metodos | Evidencia de la caída de exactitud entre sujetos (*cross-subject*) frente a dentro de sujeto (*within-subject*). |
 | P06 | 1.2 | Hablar de los metodos de aumento de datos clasicos | Un párrafo sobre **traslación en el tiempo** (D7), con su cita IEEE. |
-| P09 | 4.5 | Agregar referencia IEEE de la fórmula del ITR | Citar la fuente original de la fórmula del ITR (la de Wolpaw et al. es la habitual (verificar)) y añadirla a REFERENCIAS. |
-| P11 | 4.5 | Verificar en el artículo original de BETA la duración de la estimulación… | Confirmar las duraciones por grupo de participantes y escribir la duración de ventana resultante (p. ej. "2 s"). Decidir si Benchmark usa esa misma duración para que ambas bases sean comparables. |
-| P10 | 4.5 | Verificar el número de bloques por sujeto de Benchmark y BETA en sus artículos originales y agregar sus referencias IEEE | Confirmar 6 y 4 bloques (y 35 y 70 sujetos) y añadir ambas referencias a REFERENCIAS. |
 | P07 | 1.2 | Hablar acerca de la ia generativa y su uso en generacion de datos extras | Un párrafo sobre modelos generativos para EEG sintético (GAN, VAE, difusión, Transformers) enlazado con [4], que conduzca a la elección de Transformers (D1). |
 
-Resueltos: P03 (se eliminó la afirmación sobre las armónicas en FBCCA) y P08 (D1: Transformers).
+Resueltos: P03 (se eliminó la afirmación sobre las armónicas en FBCCA), P08 (D1: Transformers), P09 (ITR: Wolpaw et al. [7]), P10 (bloques: Benchmark [5] y BETA [6]) y P11 (ventana de 2 s).
 
 ---
 
@@ -110,7 +110,10 @@ Resueltos: P03 (se eliminó la afirmación sobre las armónicas en FBCCA) y P08 
 | [2] | sci-net.xyz/10.1007/s12551-023-01138-6 | Enlace oficial `https://doi.org/10.1007/s12551-023-01138-6` y formato IEEE. |
 | [3] | sci-net.xyz/10.1007/s11042-023-15653-x | Enlace oficial `https://doi.org/10.1007/s11042-023-15653-x` y formato IEEE. |
 | [4] | ieeexplore-ieee-org.uni.lookproxy.com/… | Enlace oficial `https://ieeexplore.ieee.org/document/9385317` y formato IEEE. |
-| - | - | Solo hay 4 antecedentes; ampliar 1.2.1. Agregar las referencias de Benchmark, BETA, FBCCA, TRCA, EEGNet, WaveNet y Transformer. |
+| [5] | doi: 10.1109/TNSRE.2016.2627556 | Benchmark (Wang et al., 2017). Datos tomados de la lista de referencias de [6]; **el artículo original no está en `Papers/`**: verificar el número de fascículo. |
+| [6] | doi: 10.3389/fnins.2020.00627 | BETA (Liu et al., 2020). **Verificado con el PDF** en `Papers/fnins-14-00627.pdf`. |
+| [7] | doi: 10.1016/S1388-2457(02)00057-3 | Fórmula del ITR (Wolpaw et al., 2002). Datos tomados de la lista de referencias de [6]; verificar el número de fascículo. |
+| - | - | Solo hay 4 antecedentes; ampliar 1.2.1. Agregar las referencias de FBCCA, TRCA, EEGNet, WaveNet y Transformer. |
 
 ---
 
@@ -135,12 +138,16 @@ Resueltos: P03 (se eliminó la afirmación sobre las armónicas en FBCCA) y P08 
 | 28/11/2026 | 4.5 | "validación cruzada dejando un sujeto fuera (*leave-one-subject-out*, LOSO)…" | "validación cruzada dejando un grupo de sujetos fuera (*leave-one-group-out*)… cinco grupos disjuntos…" |
 | 28/11/2026 | 4.5 | P10 sobre niveles, r y semillas | Niveles 1–6 (Benchmark) y 1–4 (BETA), proporción 1:1, tres semillas promediadas por sujeto; el nuevo P10 solo pide verificar el número de bloques y citar las bases |
 | 28/11/2026 | 4.5 | (sin texto) | Nuevo párrafo: en BETA todas las ventanas se recortan a la duración del ensayo más corto (P11) |
+| 28/11/2026 | 4.4 | "Benchmark y BETA" | "Benchmark [5] y BETA [6]" |
+| 28/11/2026 | 4.5 | Párrafo de recorte solo para BETA con P11 | Ventanas de 2 s en ambas bases, con las duraciones de BETA (2 s y 3 s) [6] y de Benchmark (5 s) [5] |
+| 28/11/2026 | 4.5 | [[P09…]] y [[P10…]] | Citas [7] (ITR), [5] y [6] (bloques por base) |
+| 28/11/2026 | Referencias | [1]–[4] | Se añaden [5] Benchmark, [6] BETA y [7] Wolpaw et al. en formato IEEE |
 
 ---
 
 ## H. Qué se tiene que hacer (orden sugerido)
 
-1. Cerrar P09, P10 y P11 con sus referencias e investigar Q2b: cierran 4.5 y definen 4.7.
+1. Investigar Q2b (métricas de generación adicionales) y resolver Q9–Q10: definen 4.7.
 2. Conseguir los PDF de [1]–[4] y de las fuentes de Benchmark, BETA, FBCCA, TRCA, EEGNet y WaveNet en la carpeta de evidencias.
 3. Cerrar P01, P02 y P04–P07 en 1.2 con citas IEEE.
 4. Redactar 4.1, 4.2, 4.3, 4.5, 4.6 y 4.7.
@@ -159,7 +166,7 @@ disminuye cuando hay muchos. Para mostrarlo se necesita una **curva de aprendiza
 ITR) frente a la cantidad de datos reales, con una curva por condición (sin aumento, traslación y
 Transformer) y FBCCA como línea horizontal de referencia.
 
-**Datos de partida (verificar contra los artículos originales):**
+**Datos de partida (verificados el 28/11/2026 con el Readme de Benchmark y el PDF de BETA [6]):**
 
 | Base | Sujetos | Objetivos | Bloques por sujeto | Duración del estímulo |
 |---|---|---|---|---|
