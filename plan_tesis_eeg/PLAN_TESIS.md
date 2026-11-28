@@ -159,7 +159,7 @@ Las señales EEG presentan una naturaleza no estacionaria y pueden variar consid
 
 Es un sistema estandarizado para ubicar los electrodos sobre el cuero cabelludo durante el registro de señales EEG. Permite establecer posiciones reproducibles de los electrodos en función de las distancias entre referencias anatómicas de la cabeza. Es importante para identificar los canales cerebrales utilizados en la adquisición y análisis de señales SSVEP.
 
-Las bases de datos empleadas en esta investigación contienen registros de 64 canales [5], [6]. En particular, BETA se registró según el sistema internacional 10-10 [6], que amplía el sistema 10-20 con posiciones intermedias entre los electrodos. En la presente investigación, los canales de dichas bases se adaptarán a las posiciones del sistema 10-20.
+Las bases de datos empleadas en esta investigación contienen registros de 64 canales [5], [6]. En particular, BETA se registró según el sistema internacional 10-10 [6], que amplía el sistema 10-20 con posiciones intermedias entre los electrodos. En la presente investigación, los canales de dichas bases se adaptarán a las posiciones del sistema 10-20. Para ello, se emplearán únicamente los canales de la región parieto-occipital que son comunes a ambos sistemas: P3, Pz, P4, O1, Oz y O2.
 
 **Densidad Espectral de potencia**
 

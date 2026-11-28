@@ -34,6 +34,7 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | D16 | Sistema de electrodos | Se menciona que BETA usa el **10-10** [6] y que los canales **se adaptarán al 10-20** (ver Q12). Redactado en 3.1. |
 | D17 | Origen de las bases | "Publicadas por el laboratorio BCI de la Universidad de Tsinghua". Redactado en 4.4. |
 | D18 | Inicio de la ventana | **2 s contados desde el inicio del estímulo**, sin desfase de latencia. En los archivos, el estímulo empieza a los 0,5 s del ensayo (muestra 125 a 250 Hz) en ambas bases (Readme de Benchmark y [6]). Redactado en 4.5. |
+| D19 | Canales | **Opción (a): solo P3, Pz, P4, O1, Oz y O2**, los canales parieto-occipitales comunes al 10-10 y al 10-20. Se descartan PO3, PO4, PO5, PO6 y POz. Redactado en 3.1. Pendiente técnico: confirmar los nombres exactos de esos seis canales en `64-channels.loc` (Benchmark) y en la matriz de canales de BETA antes de programar la selección. |
 | D14 | Repeticiones | **3 semillas por nivel**, promediadas por sujeto antes de calcular la media ± DE entre sujetos. |
 | D11 | FBCCA | **Línea base del estado del arte:** no se entrena, así que se evalúa una vez por sujeto de prueba y no depende del aumento. |
 | - | Enlaces de referencias | **Se mantienen como están**; se cambiarán por enlaces oficiales más adelante. |
@@ -43,7 +44,6 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | # | Pregunta | Afecta a |
 |---|---|---|
 | Q2b | **Otras métricas de generación** (por investigar): candidatas a evaluar (verificar), como la correlación temporal real/sintético, la distancia entre PSD medias, la SNR en armónicos, la visualización t-SNE/UMAP y *train-on-synthetic-test-on-real* (TSTR). | OE2, 4.7 |
-| Q12 | **¿Cómo se adaptan los canales al 10-20?** Los nueve canales parieto-occipitales que BETA usó en línea son Pz, PO3, PO5, PO4, PO6, POz, O1, Oz y O2 [6]. **Seis de ellos (PO3, PO4, PO5, PO6, POz) no existen en el 10-20**, que en esa zona solo tiene P3, Pz, P4, O1, Oz y O2 (más T5/T6 en los laterales). Opciones: (a) usar solo los canales que coinciden con el 10-20, (b) usar los más cercanos del 10-10 como sustitutos (p. ej. PO3 en lugar de P3) o (c) interpolar las posiciones 10-20. Afecta a la cantidad de información espacial disponible para TRCA y EEGNet. | 3.1, 4.7 |
 | Q6 | **¿Hipótesis y variables?** El plan no las tiene; confirmar si la guía de la UNI las exige. | Estructura |
 
 > **Nota sobre la traslación en el tiempo (D7):** al desplazar la ventana también cambia la fase
@@ -146,12 +146,13 @@ Resueltos: P03 (se eliminó la afirmación sobre las armónicas en FBCCA), P08 (
 | 28/11/2026 | 3.1 | (sin texto) | Nuevo párrafo tras "Sistema Internacional 10-20": 64 canales [5], [6]; BETA en 10-10 [6]; adaptación al 10-20 |
 | 28/11/2026 | 4.4 | "de la Universidad de Tsinghua" | "publicadas por el laboratorio BCI de la Universidad de Tsinghua" |
 | 28/11/2026 | 4.5 | "una misma duración de 2 s, correspondiente…" | "una misma duración de 2 s contados desde el inicio del estímulo, correspondiente…" |
+| 28/11/2026 | 3.1 | "…se adaptarán a las posiciones del sistema 10-20." | Se añade: "Para ello, se emplearán únicamente los canales de la región parieto-occipital que son comunes a ambos sistemas: P3, Pz, P4, O1, Oz y O2." |
 
 ---
 
 ## H. Qué se tiene que hacer (orden sugerido)
 
-1. Investigar Q2b (métricas de generación adicionales) y resolver Q12 (canales 10-20): definen 4.7.
+1. Investigar Q2b (métricas de generación adicionales): define 4.7.
 2. Conseguir los PDF de [1]–[4] y de las fuentes de Benchmark, BETA, FBCCA, TRCA, EEGNet y WaveNet en la carpeta de evidencias.
 3. Cerrar P01, P02 y P04–P07 en 1.2 con citas IEEE.
 4. Redactar 4.1, 4.2, 4.3, 4.5, 4.6 y 4.7.
