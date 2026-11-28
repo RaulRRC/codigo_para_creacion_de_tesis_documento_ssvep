@@ -37,8 +37,9 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | D19 | Canales | **Opción (a): solo P3, Pz, P4, O1, Oz y O2**, los canales parieto-occipitales comunes al 10-10 y al 10-20. Se descartan PO3, PO4, PO5, PO6 y POz. Redactado en 3.1. Pendiente técnico: confirmar los nombres exactos de esos seis canales en `64-channels.loc` (Benchmark) y en la matriz de canales de BETA antes de programar la selección. |
 | D20 | Generador condicionado | **Confirmado:** el Transformer se entrena condicionado a la frecuencia de estimulación, para que cada señal sintética tenga etiqueta. Redactado en 4.7. |
 | D21 | Tiempo T del ITR | **T = 2 s + 0,55 s = 2,55 s en ambas bases.** [6] adopta los 0,55 s "according to the previous studies (Chen et al., 2015b; Wang et al., 2017)", y Wang et al. 2017 es Benchmark [5]: el valor es el mismo y no hace falta promediar. Pendiente: confirmarlo en el PDF de [5], que no está en `Papers/`. |
-| D22 | Filtrado y normalización | **Pasa-banda de 5 a 100 Hz** (por debajo de los 125 Hz de Nyquist a 250 Hz), **notch de 50 Hz** (red eléctrica del lugar de registro; ambas bases ya traían un notch de 50 Hz [6], [8]) y **z-score por canal de cada ensayo**, con la media y la DE de la propia ventana (sin información de otros sujetos). Redactado en 4.7. |
+| D22 | Filtrado y normalización | **Pasa-banda de 5 a 100 Hz** (por debajo de los 125 Hz de Nyquist a 250 Hz), **notch de 50 Hz** (red eléctrica del lugar de registro; ambas bases ya traían un notch de 50 Hz [6], [9]) y **z-score por canal de cada ensayo**, con la media y la DE de la propia ventana (sin información de otros sujetos). Redactado en 4.7. |
 | D23 | BETA S1–S15 | **Solo como sujetos de prueba:** nunca se entrenan ni se aumentan. Los 5 grupos de BETA se forman con S16–S70 (11 sujetos por grupo) y S1–S15 se evalúan en cada una de las 5 iteraciones; sus resultados se promedian entre iteraciones. Redactado en 4.5 y 4.7. |
+| D24 | Tipo, nivel y método | **Aplicada, cuantitativa, nivel explicativo, método experimental computacional** con CRISP-ML(Q) [7] como marco de proceso (sin las fases de despliegue y monitoreo). Redactado en 4.1–4.3. Propuesta: confirmar con el asesor. |
 | D14 | Repeticiones | **3 semillas por nivel**, promediadas por sujeto antes de calcular la media ± DE entre sujetos. |
 | D11 | FBCCA | **Línea base del estado del arte:** no se entrena, así que se evalúa una vez por sujeto de prueba y no depende del aumento. |
 | - | Enlaces de referencias | **Se mantienen como están**; se cambiarán por enlaces oficiales más adelante. |
@@ -73,7 +74,9 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | P15 | 4.7 Análisis estadístico | Confirmar la prueba estadística definitiva y el nivel de significancia | **Provisional: ANOVA de medidas repetidas** (como [6]). Falta el nivel de significancia (p. ej. 0,05) y la prueba *post hoc*. |
 | P16 | 4.7 Herramientas | Especificar las bibliotecas, sus versiones y el hardware de cómputo (GPU) | Se completa al iniciar la implementación; alimenta 5.2. |
 
-Resueltos: P13 (ventana deslizante con paso de 0,2 s; BETA S1–S15 solo como prueba), P12 (filtro 5–100 Hz, notch de 50 Hz y z-score por canal), P03 (se eliminó la afirmación sobre las armónicas en FBCCA), P08 (D1: Transformers), P09 (ITR: Wolpaw et al. [7]), P10 (bloques: Benchmark [5] y BETA [6]) y P11 (ventana de 2 s).
+| P17 | 4.1 | Agregar la referencia metodológica IEEE que respalde la clasificación del tipo y del nivel de investigación | Usar el manual de metodología que exija o recomiende la UNI (p. ej. el texto de metodología del curso). No se ha citado ninguno para no inventar la fuente. |
+
+Resueltos: P13 (ventana deslizante con paso de 0,2 s; BETA S1–S15 solo como prueba), P12 (filtro 5–100 Hz, notch de 50 Hz y z-score por canal), P03 (se eliminó la afirmación sobre las armónicas en FBCCA), P08 (D1: Transformers), P09 (ITR: Wolpaw et al. [8]), P10 (bloques: Benchmark [5] y BETA [6]) y P11 (ventana de 2 s).
 
 ---
 
@@ -83,9 +86,6 @@ Resueltos: P13 (ventana deslizante con paso de 0,2 s; BETA S1–S15 solo como pr
 |---|---|
 | 3.1 Densidad Espectral de potencia | Título suelto que **duplica** la viñeta PSD de "Análisis… en el dominio de la frecuencia". Decidir si se desarrolla (método de Welch, resolución espectral) o se elimina. |
 | 3.1 Transformada corta de fourier | Igual que la anterior, pero para STFT. |
-| 4.1 Tipo de Investigación | Probablemente "aplicada" o "tecnológica". |
-| 4.2 Nivel de Investigación | Probablemente "explicativo" o "experimental" (efecto del aumento sobre el desempeño). |
-| 4.3 Métodos de Trabajo | Metodología de proceso coherente con las seis etapas de 4.8 (p. ej. CRISP-DM o CRISP-ML(Q)) y método experimental. El PDF tenía una barra negra en esta zona. |
 | 5.1 Cronograma | Diagrama de Gantt sobre las seis etapas de 4.8. |
 | 5.2 Presupuesto | GPU o nube, licencias, horas-hombre y bibliografía. |
 | 5.3 Financiamiento | Autofinanciado u otra fuente. |
@@ -111,6 +111,8 @@ Resueltos: P13 (ventana deslizante con paso de 0,2 s; BETA S1–S15 solo como pr
 
 ## F. Referencias (enlaces se mantienen por ahora)
 
+> **Renumeración (28/11/2026):** al citar CRISP-ML(Q) en 4.3 como [7], Wolpaw et al. pasó de [7] a [8] y el sitio de Tsinghua de [8] a [9], para respetar el orden IEEE de primera aparición. La bitácora (sección G) conserva la numeración vigente en cada fecha. El auditor verifica ese orden automáticamente.
+
 | Ref. | Enlace actual | Pendiente para la versión final |
 |---|---|---|
 | [1] | esann.org/…/ES2024-4.pdf | Formato IEEE completo (autores, título, ESANN 2024, páginas). |
@@ -119,8 +121,9 @@ Resueltos: P13 (ventana deslizante con paso de 0,2 s; BETA S1–S15 solo como pr
 | [4] | ieeexplore-ieee-org.uni.lookproxy.com/… | Enlace oficial `https://ieeexplore.ieee.org/document/9385317` y formato IEEE. |
 | [5] | doi: 10.1109/TNSRE.2016.2627556 | Benchmark (Wang et al., 2017). Datos tomados de la lista de referencias de [6]; **el artículo original no está en `Papers/`**: verificar el número de fascículo. |
 | [6] | doi: 10.3389/fnins.2020.00627 | BETA (Liu et al., 2020). **Verificado con el PDF** en `Papers/fnins-14-00627.pdf`. |
-| [7] | doi: 10.1016/S1388-2457(02)00057-3 | Fórmula del ITR (Wolpaw et al., 2002). Datos tomados de la lista de referencias de [6]; verificar el número de fascículo. |
-| [8] | bci.med.tsinghua.edu.cn/download.html | Sitio de descarga (verificado el 28/11/2026, HTTP 200). Respalda los datos del Readme de Benchmark citados en 4.6. |
+| [7] | doi: 10.3390/make3020020 | CRISP-ML(Q) (Studer et al., 2021), citado en 4.3. Metadatos reutilizados de la tesis SipánGPT de este repositorio (TESIS.md, verificada en su Hito 21). |
+| [8] | doi: 10.1016/S1388-2457(02)00057-3 | Fórmula del ITR (Wolpaw et al., 2002). Datos tomados de la lista de referencias de [6]; verificar el número de fascículo. |
+| [9] | bci.med.tsinghua.edu.cn/download.html | Sitio de descarga (verificado el 28/11/2026, HTTP 200). Respalda los datos del Readme de Benchmark citados en 4.6. |
 | - | - | Solo hay 4 antecedentes; ampliar 1.2.1. Agregar las referencias de FBCCA, TRCA, EEGNet, WaveNet y Transformer. |
 
 ---
@@ -164,6 +167,8 @@ Resueltos: P13 (ventana deslizante con paso de 0,2 s; BETA S1–S15 solo como pr
 | 28/11/2026 | 4.7 | "cada canal se normalizará mediante z-score…" | "cada canal de cada ensayo… calculados sobre la propia ventana…" |
 | 28/11/2026 | 4.5 | (sin texto) | Nuevo párrafo: BETA S1–S15 no se entrenan; los 5 grupos se forman con S16–S70 y S1–S15 se evalúan en cada iteración |
 | 28/11/2026 | 4.7 | "…un paso fijo… [[P13…]]" | Paso de 0,2 s (50 muestras): 15 ventanas en Benchmark y 5 en BETA S16–S70; S1–S15 no se aumentan |
+| 28/11/2026 | 4.1–4.3 | Secciones vacías | Redacción nueva: tipo aplicada y cuantitativa (P17), nivel explicativo, método experimental computacional y correspondencia de 4.8 con CRISP-ML(Q) [7] |
+| 28/11/2026 | Referencias | [7] Wolpaw, [8] sitio | Se inserta [7] Studer et al.; Wolpaw pasa a [8] y el sitio de Tsinghua a [9] |
 
 ---
 
@@ -172,7 +177,7 @@ Resueltos: P13 (ventana deslizante con paso de 0,2 s; BETA S1–S15 solo como pr
 1. Cuando se definan, cerrar P14 (métricas de generación) y P15 (prueba estadística definitiva) en 4.7.
 2. Conseguir los PDF de [1]–[4] y de las fuentes de Benchmark, BETA, FBCCA, TRCA, EEGNet y WaveNet en la carpeta de evidencias.
 3. Cerrar P01, P02 y P04–P07 en 1.2 con citas IEEE.
-4. Redactar 4.1, 4.2 y 4.3.
+4. Cerrar P17 (referencia metodológica de 4.1–4.2).
 5. Completar el Cap. III con citas y definiciones (E15, E17); decidir qué hacer con los títulos duplicados de PSD y STFT.
 6. Cap. V: cronograma, presupuesto y financiamiento.
 7. Erratas E7–E16 cuando se autoricen; enlaces oficiales y formato IEEE de las referencias (sección F).

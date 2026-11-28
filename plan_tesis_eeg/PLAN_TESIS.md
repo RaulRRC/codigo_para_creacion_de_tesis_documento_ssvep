@@ -187,15 +187,25 @@ Las bases de datos empleadas en esta investigación contienen registros de 64 ca
 
 ## 4.1 Tipo de Investigación
 
-[Redacción correspondiente a 4.1 Tipo de Investigación]
+La investigación es de tipo aplicada, ya que utiliza conocimientos existentes sobre modelos generativos basados en Transformers y sobre clasificación de señales SSVEP para atender un problema práctico concreto: la escasez de datos de entrenamiento en las BCI basadas en SSVEP. Asimismo, presenta un enfoque cuantitativo, puesto que sus resultados se expresan mediante métricas numéricas (exactitud, ITR, PSD y SNR) que se comparan estadísticamente entre condiciones experimentales [[P17: Agregar la referencia metodológica IEEE que respalde la clasificación del tipo y del nivel de investigación]].
 
 ## 4.2 Nivel de Investigación
 
-[Redacción correspondiente a 4.2 Nivel de Investigación]
+La investigación es de nivel explicativo, dado que busca determinar el efecto que produce la estrategia de aumento de datos (variable independiente) sobre el desempeño de los clasificadores SSVEP (variable dependiente), con distintas cantidades de datos reales de entrenamiento. Para ello, se manipulan deliberadamente las condiciones experimentales descritas en 4.5 y sus resultados se contrastan con los de la condición sin aumento y con los de la línea base FBCCA.
 
 ## 4.3 Métodos de Trabajo.
 
-[Redacción correspondiente a 4.3 Métodos de Trabajo]
+El estudio emplea el método experimental en un entorno computacional. Las condiciones de aumento de datos se manipulan de forma controlada sobre las mismas señales, los mismos clasificadores y el mismo protocolo de validación, de modo que las diferencias de desempeño puedan atribuirse a la estrategia de aumento.
+
+Como marco de proceso se adopta el modelo CRISP-ML(Q) (*Cross-Industry Standard Process for Machine Learning with Quality Assurance*) [7], que organiza el desarrollo de soluciones de aprendizaje automático en fases sucesivas con verificación de calidad al cierre de cada una. Las seis etapas de intervención descritas en 4.8 se corresponden con dicho modelo de la siguiente manera:
+
+- **Comprensión del problema y de los datos:** fase de comprensión del negocio y de los datos.
+- **Preparación de datos:** fase de preparación de datos.
+- **Diseño y entrenamiento:** fase de ingeniería del modelo.
+- **Evaluación de calidad y evaluación experimental:** fase de evaluación del modelo.
+- **Análisis y cierre:** síntesis de resultados y documentación del estudio.
+
+Las fases de despliegue y de monitoreo y mantenimiento de CRISP-ML(Q) no se aplican, puesto que el estudio no contempla la implementación de un sistema BCI en operación.
 
 ## 4.4 Población y Muestra (cuando corresponda / si aplica).
 
@@ -227,7 +237,7 @@ Para evitar la filtración de información entre conjuntos, el entrenamiento del
 
 El método FBCCA se empleará como referencia de comparación del estado del arte. Al no requerir datos de entrenamiento, su desempeño no depende de la estrategia de aumento, por lo que se evalúa una única vez sobre cada sujeto de prueba y constituye la línea base frente a la cual se contrastan los clasificadores entrenados en las tres condiciones experimentales.
 
-El desempeño de cada clasificador se reportará mediante la exactitud (*accuracy*), expresada como la media y la desviación estándar entre los sujetos de prueba, así como la tasa de transferencia de información (*Information Transfer Rate*, ITR), expresada en bits por minuto y calculada a partir de la exactitud, el número de objetivos de estimulación y la duración de la ventana de análisis [7].
+El desempeño de cada clasificador se reportará mediante la exactitud (*accuracy*), expresada como la media y la desviación estándar entre los sujetos de prueba, así como la tasa de transferencia de información (*Information Transfer Rate*, ITR), expresada en bits por minuto y calculada a partir de la exactitud, el número de objetivos de estimulación y la duración de la ventana de análisis [8].
 
 Para analizar el efecto de la escasez de datos (OE4), el protocolo anterior se repetirá variando el número de bloques de registro utilizados de cada sujeto de entrenamiento, lo que equivale a simular sesiones de calibración de menor duración. Los sujetos de prueba se evalúan siempre con la totalidad de sus bloques. Se considerarán todos los niveles posibles: de uno a seis bloques por sujeto en Benchmark [5] y de uno a cuatro bloques por sujeto en BETA [6].
 
@@ -235,14 +245,14 @@ En las condiciones con aumento se añadirá una señal aumentada por cada señal
 
 ## 4.6 Técnicas e Instrumentos de Recolección de Datos.
 
-La recolección de datos se realizará mediante la técnica de análisis documental de fuentes secundarias, dado que el estudio no contempla la adquisición experimental de nuevas señales EEG. Los registros se obtendrán de los repositorios públicos de Benchmark [5] y BETA [6], disponibles en el sitio de descarga del laboratorio BCI de la Universidad de Tsinghua [8].
+La recolección de datos se realizará mediante la técnica de análisis documental de fuentes secundarias, dado que el estudio no contempla la adquisición experimental de nuevas señales EEG. Los registros se obtendrán de los repositorios públicos de Benchmark [5] y BETA [6], disponibles en el sitio de descarga del laboratorio BCI de la Universidad de Tsinghua [9].
 
 Los instrumentos de recolección serán los propios archivos de las bases de datos:
 
-- **Benchmark:** un archivo .mat por participante (S1 a S35) con una matriz de 64 canales × 1500 muestras × 40 objetivos × 6 bloques, acompañado de los archivos de información de los participantes, de posiciones de los electrodos y de frecuencias y fases de estimulación [8].
+- **Benchmark:** un archivo .mat por participante (S1 a S35) con una matriz de 64 canales × 1500 muestras × 40 objetivos × 6 bloques, acompañado de los archivos de información de los participantes, de posiciones de los electrodos y de frecuencias y fases de estimulación [9].
 - **BETA:** un archivo .mat por participante (S1 a S70) con los datos EEG organizados como canales × muestras × bloques × objetivos, junto con su información complementaria de canales, participantes y SNR [6].
 
-En ambas bases, cada ensayo incluye 0,5 s previos al inicio del estímulo y las señales se encuentran remuestreadas a 250 Hz [6], [8].
+En ambas bases, cada ensayo incluye 0,5 s previos al inicio del estímulo y las señales se encuentran remuestreadas a 250 Hz [6], [9].
 
 Antes del procesamiento se verificará la integridad de las descargas, comprobando que el número de participantes, bloques y objetivos, así como las dimensiones de cada archivo, coincidan con la documentación de cada base. Asimismo, los resultados generados durante la experimentación (métricas por participante, grupo de validación, nivel de escasez, semilla y condición experimental) se registrarán en archivos estructurados, que constituirán el instrumento de recolección de los resultados del estudio.
 
@@ -250,7 +260,7 @@ Antes del procesamiento se verificará la integridad de las descargas, comproban
 
 **Preprocesamiento**
 
-Las señales de ambas bases se procesarán con el mismo flujo. En primer lugar, se seleccionarán los canales P3, Pz, P4, O1, Oz y O2. A continuación, se extraerán ventanas de 2 s a partir del inicio del estímulo, lo que corresponde a 500 muestras a 250 Hz contadas desde la muestra situada a 0,5 s del comienzo de cada ensayo. Luego, se aplicará un filtro pasa-banda de 5 a 100 Hz, rango compatible con la frecuencia de muestreo de 250 Hz de ambas bases. Además, se aplicará un filtro notch de 50 Hz para eliminar el ruido de la línea eléctrica, cuya frecuencia corresponde a la red del lugar de registro [6], [8]. Por último, cada canal de cada ensayo se normalizará mediante z-score, de modo que tenga media cero y desviación estándar unitaria. La media y la desviación estándar se calcularán sobre la propia ventana, por lo que la normalización no utiliza información de otros ensayos ni de otros sujetos.
+Las señales de ambas bases se procesarán con el mismo flujo. En primer lugar, se seleccionarán los canales P3, Pz, P4, O1, Oz y O2. A continuación, se extraerán ventanas de 2 s a partir del inicio del estímulo, lo que corresponde a 500 muestras a 250 Hz contadas desde la muestra situada a 0,5 s del comienzo de cada ensayo. Luego, se aplicará un filtro pasa-banda de 5 a 100 Hz, rango compatible con la frecuencia de muestreo de 250 Hz de ambas bases. Además, se aplicará un filtro notch de 50 Hz para eliminar el ruido de la línea eléctrica, cuya frecuencia corresponde a la red del lugar de registro [6], [9]. Por último, cada canal de cada ensayo se normalizará mediante z-score, de modo que tenga media cero y desviación estándar unitaria. La media y la desviación estándar se calcularán sobre la propia ventana, por lo que la normalización no utiliza información de otros ensayos ni de otros sujetos.
 
 **Aumento de datos**
 
@@ -266,7 +276,7 @@ En cada iteración de la validación cruzada se entrenarán los clasificadores b
 
 **Métricas de desempeño**
 
-La exactitud se calculará como la proporción de ensayos correctamente clasificados de cada sujeto de prueba y se reportará como media y desviación estándar entre sujetos. La ITR, en bits por minuto, se calculará según [7]:
+La exactitud se calculará como la proporción de ensayos correctamente clasificados de cada sujeto de prueba y se reportará como media y desviación estándar entre sujetos. La ITR, en bits por minuto, se calculará según [8]:
 
 ::: ecuacion
 ITR = 60 · [log2 M + P log2 P + (1 − P) log2((1 − P) / (M − 1))] / T
@@ -324,8 +334,9 @@ Las etapas tendrán una relación secuencial, de manera que los productos de cad
 [4] https://ieeexplore-ieee-org.uni.lookproxy.com/abstract/document/9385317
 [5] Y. Wang, X. Chen, X. Gao, and S. Gao, "A benchmark dataset for SSVEP-based brain–computer interfaces," *IEEE Trans. Neural Syst. Rehabil. Eng.*, vol. 25, pp. 1746–1752, 2017, doi: 10.1109/TNSRE.2016.2627556.
 [6] B. Liu, X. Huang, Y. Wang, X. Chen, and X. Gao, "BETA: A large benchmark database toward SSVEP-BCI application," *Front. Neurosci.*, vol. 14, Art. no. 627, 2020, doi: 10.3389/fnins.2020.00627.
-[7] J. R. Wolpaw, N. Birbaumer, D. J. McFarland, G. Pfurtscheller, and T. M. Vaughan, "Brain–computer interfaces for communication and control," *Clin. Neurophysiol.*, vol. 113, pp. 767–791, 2002, doi: 10.1016/S1388-2457(02)00057-3.
-[8] Laboratorio BCI de la Universidad de Tsinghua, "Download," bci.med.tsinghua.edu.cn. [En línea]. Disponible en: https://bci.med.tsinghua.edu.cn/download.html (accedido: 28 nov. 2026).
+[7] S. Studer, T. B. Bui, C. Drescher, A. Hanuschkin, L. Winkler, S. Peters, and K.-R. Müller, "Towards CRISP-ML(Q): A machine learning process model with quality assurance methodology," *Mach. Learn. Knowl. Extr.*, vol. 3, no. 2, pp. 392–413, 2021, doi: 10.3390/make3020020.
+[8] J. R. Wolpaw, N. Birbaumer, D. J. McFarland, G. Pfurtscheller, and T. M. Vaughan, "Brain–computer interfaces for communication and control," *Clin. Neurophysiol.*, vol. 113, pp. 767–791, 2002, doi: 10.1016/S1388-2457(02)00057-3.
+[9] Laboratorio BCI de la Universidad de Tsinghua, "Download," bci.med.tsinghua.edu.cn. [En línea]. Disponible en: https://bci.med.tsinghua.edu.cn/download.html (accedido: 28 nov. 2026).
 :::
 
 # ANEXOS

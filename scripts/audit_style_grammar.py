@@ -59,6 +59,14 @@ def audit_text_content(title: str, text: str, perfil: str = "sipangpt") -> tuple
             issues.append(f"Citas IEEE sin entrada en REFERENCIAS: {sorted(citadas - listadas)}")
         if listadas - citadas:
             warnings.append(f"Referencias IEEE no citadas en el cuerpo: {sorted(listadas - citadas)}")
+        # IEEE: la numeración sigue el orden de primera aparición en el cuerpo
+        orden = []
+        for b in re.findall(r"\[(\d+(?:,\s*\d+)*)\]", cuerpo):
+            for n in (int(x) for x in b.split(",")):
+                if n not in orden:
+                    orden.append(n)
+        if orden != sorted(orden):
+            issues.append(f"Orden IEEE incorrecto (primera aparición): {orden}; debe ser creciente")
     elif brackets:
         issues.append(f"Citas numéricas entre corchetes detectadas ({len(brackets)}): {brackets[:5]}")
 
