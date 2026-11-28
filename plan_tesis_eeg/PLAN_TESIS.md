@@ -207,7 +207,23 @@ La muestra estará conformada por los segmentos de señales EEG seleccionados de
 
 ## 4.5 Tipo de Diseño.
 
-[Redacción correspondiente a 4.5 Tipo de Diseño]
+La investigación adopta un diseño experimental computacional, en el que se manipula la estrategia de aumento de datos aplicada al conjunto de entrenamiento y se mide su efecto sobre el desempeño de los clasificadores SSVEP. Se contrastan tres condiciones experimentales:
+
+- **Sin aumento:** los clasificadores se entrenan únicamente con señales EEG reales.
+- **Aumento tradicional:** las señales reales de entrenamiento se complementan con copias obtenidas mediante traslación en el tiempo.
+- **Aumento generativo:** las señales reales de entrenamiento se complementan con señales sintéticas producidas por el modelo generativo basado en Transformers propuesto.
+
+Cada condición se evalúa con los clasificadores basados en PSD, TRCA, EEGNet y WaveNet, de forma independiente sobre las bases de datos Benchmark y BETA.
+
+La evaluación se realizará entre sujetos (*cross-subject*) mediante validación cruzada dejando un sujeto fuera (*leave-one-subject-out*, LOSO). En cada iteración, la totalidad de los registros de un participante se reserva como conjunto de prueba y los registros de los participantes restantes conforman el conjunto de entrenamiento. El procedimiento se repite hasta que cada participante haya sido utilizado una vez como sujeto de prueba, de modo que el desempeño se mide siempre sobre un sujeto cuyas señales no fueron vistas durante el entrenamiento.
+
+Para evitar la filtración de información entre conjuntos, el entrenamiento del modelo generativo, la aplicación de los aumentos tradicionales y el ajuste de hiperparámetros se realizarán exclusivamente con los datos de entrenamiento de cada iteración. Los registros del sujeto de prueba no intervienen en la generación de señales sintéticas ni en ninguna decisión de modelado.
+
+El método FBCCA se empleará como referencia de comparación del estado del arte. Al no requerir datos de entrenamiento, su desempeño no depende de la estrategia de aumento, por lo que se evalúa una única vez sobre cada sujeto de prueba y constituye la línea base frente a la cual se contrastan los clasificadores entrenados en las tres condiciones experimentales.
+
+El desempeño de cada clasificador se reportará mediante la exactitud (*accuracy*), expresada como la media y la desviación estándar entre los sujetos de prueba, así como la tasa de transferencia de información (*Information Transfer Rate*, ITR), expresada en bits por minuto y calculada a partir de la exactitud, el número de objetivos de estimulación y la duración de la ventana de análisis [[P09: Agregar referencia IEEE de la fórmula del ITR]].
+
+Para analizar el efecto de la escasez de datos (OE4), el protocolo anterior se repetirá variando la cantidad de datos reales disponibles para el entrenamiento [[P10: Definir los niveles de escasez (número de sujetos de entrenamiento y/o número de bloques por sujeto) y la proporción de señales sintéticas por señal real]].
 
 ## 4.6 Técnicas e Instrumentos de Recolección de Datos.
 

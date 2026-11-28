@@ -24,30 +24,26 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | D4 | Asesor | **Se deja sin completar** (marcador P00 en la portada). |
 | D5 | Bases de datos | **Ambas: Benchmark y BETA** (Universidad de Tsinghua). |
 | D6 | Clasificadores | **Los del texto:** clasificador basado en PSD, TRCA, EEGNet y WaveNet, con FBCCA como referencia del estado del arte. |
-| D7 | Aumentos clásicos | **Traslación en el tiempo e inversión de espejo.** La inversión de espejo consiste en **invertir el segmento completo en el tiempo** (leer la señal al revés). |
-| D8 | Métricas de clasificación | **Precisión con desviación estándar e ITR** para comparar los clasificadores. |
+| D7 | Aumentos clásicos | **Solo traslación en el tiempo.** La inversión de espejo (inversión temporal del segmento) **se descartó** porque invierte la fase del SSVEP. |
+| D8 | Métricas de clasificación | **Exactitud (*accuracy*) media ± desviación estándar entre sujetos e ITR** (bits/min). |
 | D9 | Métricas de generación | **PSD y SNR**, más otras que aún se están investigando. |
-| D10 | Protocolo de evaluación | **Entre sujetos** (*cross-subject*). |
+| D10 | Protocolo de evaluación | **Entre sujetos con LOSO** (*leave-one-subject-out*); el generador y los aumentos se ajustan solo con los sujetos de entrenamiento de cada iteración. Redactado en 4.5. |
+| D11 | FBCCA | **Línea base del estado del arte:** no se entrena, así que se evalúa una vez por sujeto de prueba y no depende del aumento. |
 | - | Enlaces de referencias | **Se mantienen como están**; se cambiarán por enlaces oficiales más adelante. |
 
 ## B. Preguntas abiertas
 
 | # | Pregunta | Afecta a |
 |---|---|---|
-| Q2 | **¿"Precisión" significa *accuracy* (exactitud: aciertos / total) o *precision* (VP / (VP + FP))?** En la literatura SSVEP se reporta casi siempre la exactitud media ± DE junto con el ITR, y el ITR se calcula a partir de la exactitud. Conviene fijar el término antes de redactar 4.7. | OE3, 4.7 |
 | Q2b | **Otras métricas de generación** (por investigar): candidatas a evaluar (verificar), como la correlación temporal real/sintético, la distancia entre PSD medias, la SNR en armónicos, la visualización t-SNE/UMAP y *train-on-synthetic-test-on-real* (TSTR). | OE2, 4.7 |
-| Q3 | **Regímenes de escasez para OE4:** cuántos bloques o ensayos reales se usan en cada nivel (p. ej. 1, 2, 3… bloques de los sujetos de entrenamiento). | OE4, 4.5, 4.8 |
+| Q3 | **Regímenes de escasez para OE4 (marcador P10 en 4.5):** qué eje se reduce (número de sujetos de entrenamiento, número de bloques por sujeto o ambos), qué niveles se usan y cuántas señales sintéticas se añaden por cada señal real. Ver la propuesta en la sección I. | OE4, 4.5, 4.8 |
+| Q7 | **¿LOSO completo o validación por grupos de sujetos?** LOSO exige entrenar un generador por iteración (35 en Benchmark y 70 en BETA (verificar), multiplicado por los niveles de escasez). Una alternativa más barata es la validación cruzada de k grupos de sujetos (p. ej. k = 5). Por ahora 4.5 dice LOSO. | 4.5, 5.2 |
 | Q6 | **¿Hipótesis y variables?** El plan no las tiene; confirmar si la guía de la UNI las exige. | Estructura |
 
-> **Riesgo técnico de D7 a documentar en 4.7:** invertir el segmento en el tiempo conserva la PSD
-> (el espectro de magnitud no cambia), pero invierte la fase de la respuesta SSVEP. Como TRCA y las
-> plantillas de referencia dependen de la fase, conviene justificar este aumento con una cita o
-> analizar su efecto en los resultados.
->
-> **Implicación de D10:** con evaluación entre sujetos, FBCCA sigue sin entrenamiento, mientras que
-> TRCA, el clasificador PSD, EEGNet y WaveNet se entrenan con los sujetos de entrenamiento y se
-> prueban en sujetos no vistos (p. ej. *leave-one-subject-out*). Hay que confirmar el esquema de
-> particionado en 4.5 y 4.7.
+> **Nota sobre la traslación en el tiempo (D7):** al desplazar la ventana también cambia la fase
+> de la respuesta SSVEP respecto al inicio del estímulo. Conviene acotar el desplazamiento máximo
+> (p. ej. unos pocos ciclos o una fracción de la ventana) y citar su uso en la literatura SSVEP al
+> redactar P06.
 
 ---
 
@@ -60,7 +56,9 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | P02 | 1.2 | Es el unico metodo? | No: también existen el CCA estándar y otros métodos sin entrenamiento (verificar). Redactar algo como "métodos sin entrenamiento como CCA y FBCCA [n]". |
 | P04 | 1.2 | Completar la lista de metodos usados | Candidatos (verificar): EEGNet, CCNN, ConvCA, la DNN de Guney et al., SSVEPformer. Confirmar con fuente el uso de **WaveNet** como *clasificador* SSVEP (originalmente es un modelo generativo de audio). |
 | P05 | 1.2 | Buscar acerca de generalizacion y detalles con respecto a los metodos | Evidencia de la caída de exactitud entre sujetos (*cross-subject*) frente a dentro de sujeto (*within-subject*). |
-| P06 | 1.2 | Hablar de los metodos de aumento de datos clasicos | Un párrafo sobre **traslación en el tiempo e inversión de espejo (inversión temporal del segmento)** (D7), con su cita IEEE. |
+| P06 | 1.2 | Hablar de los metodos de aumento de datos clasicos | Un párrafo sobre **traslación en el tiempo** (D7), con su cita IEEE. |
+| P09 | 4.5 | Agregar referencia IEEE de la fórmula del ITR | Citar la fuente original de la fórmula del ITR (la de Wolpaw et al. es la habitual (verificar)) y añadirla a REFERENCIAS. |
+| P10 | 4.5 | Definir los niveles de escasez… | Responder Q3 y redactar los niveles concretos. |
 | P07 | 1.2 | Hablar acerca de la ia generativa y su uso en generacion de datos extras | Un párrafo sobre modelos generativos para EEG sintético (GAN, VAE, difusión, Transformers) enlazado con [4], que conduzca a la elección de Transformers (D1). |
 
 Resueltos: P03 (se eliminó la afirmación sobre las armónicas en FBCCA) y P08 (D1: Transformers).
@@ -76,7 +74,6 @@ Resueltos: P03 (se eliminó la afirmación sobre las armónicas en FBCCA) y P08 
 | 4.1 Tipo de Investigación | Probablemente "aplicada" o "tecnológica". |
 | 4.2 Nivel de Investigación | Probablemente "explicativo" o "experimental" (efecto del aumento sobre el desempeño). |
 | 4.3 Métodos de Trabajo | Metodología de proceso coherente con las seis etapas de 4.8 (p. ej. CRISP-DM o CRISP-ML(Q)) y método experimental. El PDF tenía una barra negra en esta zona. |
-| 4.5 Tipo de Diseño | Diseño experimental computacional con tres condiciones (sin aumento, aumento clásico de D7 y aumento con Transformer) × los cuatro clasificadores de D6 × los regímenes de Q3, sobre Benchmark y BETA, con evaluación entre sujetos (D10). |
 | 4.6 Técnicas e Instrumentos de Recolección de Datos | Análisis documental de bases públicas; instrumentos: archivos `.mat` de Benchmark y BETA, y scripts de descarga. |
 | 4.7 Técnicas e Instrumentos de Análisis y Procesamiento de Datos | Herramientas (Python, MNE, SciPy, PyTorch), métricas (D8, D9, Q2) y pruebas estadísticas (p. ej. Wilcoxon o ANOVA de medidas repetidas). |
 | 5.1 Cronograma | Diagrama de Gantt sobre las seis etapas de 4.8. |
@@ -130,12 +127,13 @@ Resueltos: P03 (se eliminó la afirmación sobre las armónicas en FBCCA) y P08 
 | 28/11/2026 | 4.4 | "Se consideran inicialmente las bases de datos Benchmark y BETA de la Universidad de Tsinghua, cuya selección definitiva dependerá de la disponibilidad, calidad y compatibilidad de los registros con los objetivos de la investigación." | "Se utilizarán ambas bases de datos, Benchmark y BETA, de la Universidad de Tsinghua." |
 | 28/11/2026 | 1.2.2 | "paradigma de Estímulos Visuales en Estado Estable" | "paradigma de Potenciales Evocados Visuales de Estado Estable (SSVEP)" (traducción de *Steady-State Visual Evoked Potentials*, como en 1.1 y 3.2) |
 | 28/11/2026 | 1.2.1 | "la *BCI literacy*" | "la *BCI illiteracy*" |
+| 28/11/2026 | 4.5 | Sección vacía | Redacción nueva autorizada: diseño experimental (3 condiciones × 4 clasificadores × 2 bases), LOSO entre sujetos, prevención de filtración, FBCCA como línea base, exactitud ± DE e ITR, y escasez (P09, P10 pendientes) |
 
 ---
 
 ## H. Qué se tiene que hacer (orden sugerido)
 
-1. Responder Q2 (precisión o exactitud) y Q3 (regímenes de escasez), e investigar Q2b: definen 4.5 y 4.7.
+1. Responder Q3 (regímenes de escasez, P10) y Q7 (LOSO o k grupos), e investigar Q2b: cierran 4.5 y definen 4.7.
 2. Conseguir los PDF de [1]–[4] y de las fuentes de Benchmark, BETA, FBCCA, TRCA, EEGNet y WaveNet en la carpeta de evidencias.
 3. Cerrar P01, P02 y P04–P07 en 1.2 con citas IEEE.
 4. Redactar 4.1, 4.2, 4.3, 4.5, 4.6 y 4.7.
@@ -143,3 +141,50 @@ Resueltos: P03 (se eliminó la afirmación sobre las armónicas en FBCCA) y P08 
 6. Cap. V: cronograma, presupuesto y financiamiento.
 7. Erratas E7–E16 cuando se autoricen; enlaces oficiales y formato IEEE de las referencias (sección F).
 8. Después de cada cambio: `python scripts/build_plan_tesis_docx.py`, luego `python scripts/audit_style_grammar.py --perfil plan_eeg`, y un commit.
+
+---
+
+## I. Propuesta para los niveles de escasez (OE4, Q3, P10)
+
+**Objetivo:** OE4 busca saber *cuánto* ayuda el aumento según la cantidad de datos reales. La
+hipótesis habitual en la literatura es que el beneficio es mayor cuando hay pocos datos reales y
+disminuye cuando hay muchos. Para mostrarlo se necesita una **curva de aprendizaje**: exactitud (e
+ITR) frente a la cantidad de datos reales, con una curva por condición (sin aumento, traslación y
+Transformer) y FBCCA como línea horizontal de referencia.
+
+**Datos de partida (verificar contra los artículos originales):**
+
+| Base | Sujetos | Objetivos | Bloques por sujeto | Duración del estímulo |
+|---|---|---|---|---|
+| Benchmark | 35 | 40 (8–15,8 Hz) | 6 | 5 s |
+| BETA | 70 | 40 (8–15,8 Hz) | 4 | 2 s (S1–S15) y 3 s (S16–S70) |
+
+Cada bloque contiene un ensayo por objetivo; por tanto, un bloque equivale a 40 ensayos por sujeto.
+
+**Hay tres ejes posibles para reducir los datos reales.** Se recomienda elegir uno principal:
+
+| Eje | Cómo se reduce | Qué representa en la práctica | Ejemplo de niveles |
+|---|---|---|---|
+| A. Bloques por sujeto de entrenamiento | Se usan solo *b* bloques de cada sujeto de entrenamiento | Sesiones de calibración más cortas (menos minutos por sujeto) | Benchmark: b = 1, 2, 3, 5; BETA: b = 1, 2, 3 |
+| B. Número de sujetos de entrenamiento | Se usan solo *n* sujetos (elegidos al azar) en lugar de todos | Laboratorios con pocos voluntarios | n = 5, 10, 20, todos − 1 |
+| C. Combinado (A × B) | Rejilla de bloques × sujetos | Análisis completo, pero muy costoso | 3 × 4 = 12 configuraciones |
+
+- **El eje A** conecta directamente con el problema del plan (1.2: "10 - 45 min por sujeto por
+  sesión") y es la opción más defendible. Con LOSO, en cada iteración se recortan los bloques de
+  los sujetos de entrenamiento y se prueba con **todos** los bloques del sujeto excluido.
+- **El eje B** conecta con la dificultad de reclutar participantes y con la *BCI illiteracy*.
+- Los niveles con subconjuntos aleatorios (qué bloques o qué sujetos) deben **repetirse con varias
+  semillas** (p. ej. 3–5) para que la desviación estándar refleje la variabilidad del muestreo.
+
+**Proporción de señales añadidas.** Además del nivel de escasez, hay que fijar cuántas señales
+aumentadas se añaden por cada señal real (*r*). Lo recomendable es usar el **mismo *r*** para la
+traslación y para el Transformer, de modo que la comparación sea justa: p. ej. r = 1 (duplicar)
+como valor principal y r = 0,5, 2 y 5 como análisis de sensibilidad.
+
+**Costo computacional (relacionado con Q7).** Por ejemplo, con el eje A y LOSO: (35 + 70)
+iteraciones × 4 niveles = 420 entrenamientos del generador, más los clasificadores de cada
+condición. Si resulta inviable, se puede usar una validación cruzada de 5 grupos de sujetos:
+(5 + 5) × 4 = 40 entrenamientos del generador. Este dato también alimenta 5.2 (presupuesto de GPU).
+
+**Para cerrar P10 hay que decidir:** (1) el eje (A, B o C), (2) los niveles concretos, (3) los
+valores de *r*, (4) el número de semillas por nivel y (5) LOSO o k grupos (Q7).
