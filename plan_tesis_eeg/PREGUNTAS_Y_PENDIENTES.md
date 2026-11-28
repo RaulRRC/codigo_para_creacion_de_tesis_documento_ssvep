@@ -35,6 +35,8 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | D17 | Origen de las bases | "Publicadas por el laboratorio BCI de la Universidad de Tsinghua". Redactado en 4.4. |
 | D18 | Inicio de la ventana | **2 s contados desde el inicio del estímulo**, sin desfase de latencia. En los archivos, el estímulo empieza a los 0,5 s del ensayo (muestra 125 a 250 Hz) en ambas bases (Readme de Benchmark y [6]). Redactado en 4.5. |
 | D19 | Canales | **Opción (a): solo P3, Pz, P4, O1, Oz y O2**, los canales parieto-occipitales comunes al 10-10 y al 10-20. Se descartan PO3, PO4, PO5, PO6 y POz. Redactado en 3.1. Pendiente técnico: confirmar los nombres exactos de esos seis canales en `64-channels.loc` (Benchmark) y en la matriz de canales de BETA antes de programar la selección. |
+| D20 | Generador condicionado | El Transformer se entrena **condicionado a la clase** (frecuencia de estimulación), para que cada señal sintética tenga etiqueta. Redactado en 4.7. |
+| D21 | Tiempo T del ITR | **T = 2 s de ventana + 0,55 s de cambio de mirada = 2,55 s**, el valor de [6]. M = 40. Redactado en 4.7. |
 | D14 | Repeticiones | **3 semillas por nivel**, promediadas por sujeto antes de calcular la media ± DE entre sujetos. |
 | D11 | FBCCA | **Línea base del estado del arte:** no se entrena, así que se evalúa una vez por sujeto de prueba y no depende del aumento. |
 | - | Enlaces de referencias | **Se mantienen como están**; se cambiarán por enlaces oficiales más adelante. |
@@ -65,6 +67,12 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | P06 | 1.2 | Hablar de los metodos de aumento de datos clasicos | Un párrafo sobre **traslación en el tiempo** (D7), con su cita IEEE. |
 | P07 | 1.2 | Hablar acerca de la ia generativa y su uso en generacion de datos extras | Un párrafo sobre modelos generativos para EEG sintético (GAN, VAE, difusión, Transformers) enlazado con [4], que conduzca a la elección de Transformers (D1). |
 
+| P12 | 4.7 Preprocesamiento | Definir la banda del filtro pasa-banda, la necesidad del filtro notch… y el método de normalización | Benchmark solo trae el notch de 50 Hz aplicado en el registro (Readme); BETA ya viene filtrada de 3 a 100 Hz [6]. Con 250 Hz de muestreo, el límite superior útil es 125 Hz. Elegir una banda común (p. ej. que cubra los armónicos de 8–15,8 Hz) y el tipo de normalización (p. ej. z-score por canal y ensayo). |
+| P13 | 4.7 Aumento | Definir el desplazamiento máximo y su distribución | Ojo: en BETA S1–S15 el estímulo dura exactamente 2 s, así que una ventana de 2 s desplazada hacia adelante incluye datos posteriores al estímulo (los 0,5 s finales del ensayo). Acotar el desplazamiento o aplicarlo solo dentro del estímulo. |
+| P14 | 4.7 Evaluación OE2 | Completar las métricas adicionales de similitud estadística, temporal y espacial | Corresponde a Q2b. |
+| P15 | 4.7 Análisis estadístico | Definir las pruebas estadísticas y el nivel de significancia | Referencia: [6] usó ANOVA de un factor de medidas repetidas y pruebas t pareadas *post hoc* (p < 0,05). Alternativas no paramétricas: Friedman y Wilcoxon. |
+| P16 | 4.7 Herramientas | Especificar las bibliotecas, sus versiones y el hardware de cómputo (GPU) | Se completa al iniciar la implementación; alimenta 5.2. |
+
 Resueltos: P03 (se eliminó la afirmación sobre las armónicas en FBCCA), P08 (D1: Transformers), P09 (ITR: Wolpaw et al. [7]), P10 (bloques: Benchmark [5] y BETA [6]) y P11 (ventana de 2 s).
 
 ---
@@ -78,8 +86,6 @@ Resueltos: P03 (se eliminó la afirmación sobre las armónicas en FBCCA), P08 (
 | 4.1 Tipo de Investigación | Probablemente "aplicada" o "tecnológica". |
 | 4.2 Nivel de Investigación | Probablemente "explicativo" o "experimental" (efecto del aumento sobre el desempeño). |
 | 4.3 Métodos de Trabajo | Metodología de proceso coherente con las seis etapas de 4.8 (p. ej. CRISP-DM o CRISP-ML(Q)) y método experimental. El PDF tenía una barra negra en esta zona. |
-| 4.6 Técnicas e Instrumentos de Recolección de Datos | Análisis documental de bases públicas; instrumentos: archivos `.mat` de Benchmark y BETA, y scripts de descarga. |
-| 4.7 Técnicas e Instrumentos de Análisis y Procesamiento de Datos | Herramientas (Python, MNE, SciPy, PyTorch), métricas (D8, D9, Q2) y pruebas estadísticas (p. ej. Wilcoxon o ANOVA de medidas repetidas). |
 | 5.1 Cronograma | Diagrama de Gantt sobre las seis etapas de 4.8. |
 | 5.2 Presupuesto | GPU o nube, licencias, horas-hombre y bibliografía. |
 | 5.3 Financiamiento | Autofinanciado u otra fuente. |
@@ -114,6 +120,7 @@ Resueltos: P03 (se eliminó la afirmación sobre las armónicas en FBCCA), P08 (
 | [5] | doi: 10.1109/TNSRE.2016.2627556 | Benchmark (Wang et al., 2017). Datos tomados de la lista de referencias de [6]; **el artículo original no está en `Papers/`**: verificar el número de fascículo. |
 | [6] | doi: 10.3389/fnins.2020.00627 | BETA (Liu et al., 2020). **Verificado con el PDF** en `Papers/fnins-14-00627.pdf`. |
 | [7] | doi: 10.1016/S1388-2457(02)00057-3 | Fórmula del ITR (Wolpaw et al., 2002). Datos tomados de la lista de referencias de [6]; verificar el número de fascículo. |
+| [8] | bci.med.tsinghua.edu.cn/download.html | Sitio de descarga (verificado el 28/11/2026, HTTP 200). Respalda los datos del Readme de Benchmark citados en 4.6. |
 | - | - | Solo hay 4 antecedentes; ampliar 1.2.1. Agregar las referencias de FBCCA, TRCA, EEGNet, WaveNet y Transformer. |
 
 ---
@@ -147,15 +154,18 @@ Resueltos: P03 (se eliminó la afirmación sobre las armónicas en FBCCA), P08 (
 | 28/11/2026 | 4.4 | "de la Universidad de Tsinghua" | "publicadas por el laboratorio BCI de la Universidad de Tsinghua" |
 | 28/11/2026 | 4.5 | "una misma duración de 2 s, correspondiente…" | "una misma duración de 2 s contados desde el inicio del estímulo, correspondiente…" |
 | 28/11/2026 | 3.1 | "…se adaptarán a las posiciones del sistema 10-20." | Se añade: "Para ello, se emplearán únicamente los canales de la región parieto-occipital que son comunes a ambos sistemas: P3, Pz, P4, O1, Oz y O2." |
+| 28/11/2026 | 4.6 | Sección vacía | Redacción nueva: análisis documental, archivos de Benchmark y BETA [5], [6], [8], verificación de integridad y registro de resultados |
+| 28/11/2026 | 4.7 | Sección vacía | Redacción nueva: preprocesamiento, aumento 1:1, generador condicionado, evaluación OE2 (PSD, SNR [6]), clasificación, exactitud e ITR [7], análisis estadístico y herramientas (P12–P16 pendientes) |
+| 28/11/2026 | Referencias | [1]–[7] | Se añade [8] (sitio de descarga de Tsinghua) |
 
 ---
 
 ## H. Qué se tiene que hacer (orden sugerido)
 
-1. Investigar Q2b (métricas de generación adicionales): define 4.7.
+1. Cerrar P12–P15 en 4.7 (filtro y normalización, desplazamiento, métricas de generación y pruebas estadísticas).
 2. Conseguir los PDF de [1]–[4] y de las fuentes de Benchmark, BETA, FBCCA, TRCA, EEGNet y WaveNet en la carpeta de evidencias.
 3. Cerrar P01, P02 y P04–P07 en 1.2 con citas IEEE.
-4. Redactar 4.1, 4.2, 4.3, 4.5, 4.6 y 4.7.
+4. Redactar 4.1, 4.2 y 4.3.
 5. Completar el Cap. III con citas y definiciones (E15, E17); decidir qué hacer con los títulos duplicados de PSD y STFT.
 6. Cap. V: cronograma, presupuesto y financiamiento.
 7. Erratas E7–E16 cuando se autoricen; enlaces oficiales y formato IEEE de las referencias (sección F).

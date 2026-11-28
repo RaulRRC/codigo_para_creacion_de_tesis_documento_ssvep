@@ -14,7 +14,8 @@ Sintaxis soportada en PLAN_TESIS.md:
     **negrita**, *cursiva*      formato en línea
     [[Pnn: ...]]                nota pendiente de los autores (resaltada en amarillo)
     [Redacción correspondiente a ...]  sección vacía (resaltada en gris)
-    ::: portada / ::: indice / ::: referencias ... :::   bloques especiales
+    ::: portada / ::: indice / ::: referencias / ::: ecuacion ... :::   bloques especiales
+                                (ecuacion: centrada, texto Unicode sin LaTeX, "log2" con subíndice)
     {{LOGO}}                    logo institucional (plan_tesis_eeg/figures/logo_uni.png)
 """
 
@@ -213,6 +214,23 @@ def render_referencias(doc, lineas):
         add_runs(p, linea)
 
 
+def render_ecuacion(doc, lineas):
+    """Ecuación centrada en texto Unicode (sin LaTeX); 'log2' se muestra con subíndice."""
+    for linea in lineas:
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.space_before = Pt(6)
+        for i, trozo in enumerate(linea.split("log2")):
+            if i:
+                r = p.add_run("log")
+                r.font.name = FONT
+                sub = p.add_run("2")
+                sub.font.name = FONT
+                sub.font.subscript = True
+            if trozo:
+                p.add_run(trozo).font.name = FONT
+
+
 def flush_parrafo(doc, buffer):
     if buffer:
         p = doc.add_paragraph()
@@ -245,7 +263,7 @@ def build(md_path: Path, out_path: Path):
                     bloque.append(lineas[i].strip())
                 i += 1
             {"portada": render_portada, "indice": build_toc,
-             "referencias": render_referencias}[tipo](doc, bloque)
+             "referencias": render_referencias, "ecuacion": render_ecuacion}[tipo](doc, bloque)
             i += 1
             continue
 
@@ -262,6 +280,8 @@ def build(md_path: Path, out_path: Path):
             bullet.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
             add_runs(bullet, linea[2:])
         elif bullet is not None and raw.startswith("  "):
+            # Con salto de línea manual, el justificado estira la primera línea: alinear a la izquierda
+            bullet.alignment = WD_ALIGN_PARAGRAPH.LEFT
             bullet.add_run().add_break()
             add_runs(bullet, linea)
         elif re.fullmatch(r"\*\*[^*]+\*\*", linea):

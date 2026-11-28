@@ -233,11 +233,52 @@ En las condiciones con aumento se añadirá una señal aumentada por cada señal
 
 ## 4.6 Técnicas e Instrumentos de Recolección de Datos.
 
-[Redacción correspondiente a 4.6 Técnicas e Instrumentos de Recolección de Datos]
+La recolección de datos se realizará mediante la técnica de análisis documental de fuentes secundarias, dado que el estudio no contempla la adquisición experimental de nuevas señales EEG. Los registros se obtendrán de los repositorios públicos de Benchmark [5] y BETA [6], disponibles en el sitio de descarga del laboratorio BCI de la Universidad de Tsinghua [8].
+
+Los instrumentos de recolección serán los propios archivos de las bases de datos:
+
+- **Benchmark:** un archivo .mat por participante (S1 a S35) con una matriz de 64 canales × 1500 muestras × 40 objetivos × 6 bloques, acompañado de los archivos de información de los participantes, de posiciones de los electrodos y de frecuencias y fases de estimulación [8].
+- **BETA:** un archivo .mat por participante (S1 a S70) con los datos EEG organizados como canales × muestras × bloques × objetivos, junto con su información complementaria de canales, participantes y SNR [6].
+
+En ambas bases, cada ensayo incluye 0,5 s previos al inicio del estímulo y las señales se encuentran remuestreadas a 250 Hz [6], [8].
+
+Antes del procesamiento se verificará la integridad de las descargas, comprobando que el número de participantes, bloques y objetivos, así como las dimensiones de cada archivo, coincidan con la documentación de cada base. Asimismo, los resultados generados durante la experimentación (métricas por participante, grupo de validación, nivel de escasez, semilla y condición experimental) se registrarán en archivos estructurados, que constituirán el instrumento de recolección de los resultados del estudio.
 
 ## 4.7 Técnicas e Instrumentos de Análisis y Procesamiento de Datos.
 
-[Redacción correspondiente a 4.7 Técnicas e Instrumentos de Análisis y Procesamiento de Datos]
+**Preprocesamiento**
+
+Las señales de ambas bases se procesarán con el mismo flujo. En primer lugar, se seleccionarán los canales P3, Pz, P4, O1, Oz y O2. A continuación, se extraerán ventanas de 2 s a partir del inicio del estímulo, lo que corresponde a 500 muestras a 250 Hz contadas desde la muestra situada a 0,5 s del comienzo de cada ensayo. Finalmente, se aplicarán el filtrado y la normalización descritos en las bases teóricas [[P12: Definir la banda del filtro pasa-banda, la necesidad del filtro notch (BETA ya incluye un filtrado de 3 a 100 Hz según su artículo) y el método de normalización]].
+
+**Aumento de datos**
+
+El aumento tradicional generará, para cada ensayo real de entrenamiento, una copia mediante traslación en el tiempo, es decir, extrayendo la ventana de 2 s con un desplazamiento respecto al inicio del estímulo [[P13: Definir el desplazamiento máximo y su distribución]]. El aumento generativo producirá, para cada ensayo real de entrenamiento, una señal sintética de la misma frecuencia de estimulación mediante el modelo basado en Transformers, que se entrenará condicionado a la clase de cada ensayo para que las señales sintéticas tengan una etiqueta asignada. En ambos casos se mantiene la proporción 1:1 definida en el diseño. Las ventanas de los sujetos de prueba no se desplazan ni se aumentan.
+
+**Evaluación de la calidad de las señales sintéticas (OE2)**
+
+Las señales sintéticas se compararán con las señales reales de la misma clase y del mismo conjunto de entrenamiento. En el dominio de la frecuencia se compararán sus densidades espectrales de potencia, con énfasis en la frecuencia de estimulación y sus armónicos, así como la relación señal-ruido (SNR) de banda estrecha y de banda ancha según las definiciones de [6] [[P14: Completar las métricas adicionales de similitud estadística, temporal y espacial]].
+
+**Clasificación (OE3 y OE4)**
+
+En cada iteración de la validación cruzada se entrenarán los clasificadores basados en PSD, TRCA, EEGNet y WaveNet con el conjunto de entrenamiento correspondiente a cada condición experimental y se evaluarán sobre los sujetos de prueba. El método FBCCA se aplicará directamente sobre los sujetos de prueba como línea base.
+
+**Métricas de desempeño**
+
+La exactitud se calculará como la proporción de ensayos correctamente clasificados de cada sujeto de prueba y se reportará como media y desviación estándar entre sujetos. La ITR, en bits por minuto, se calculará según [7]:
+
+::: ecuacion
+ITR = 60 · [log2 M + P log2 P + (1 − P) log2((1 − P) / (M − 1))] / T
+:::
+
+donde M es el número de objetivos (40), P es la exactitud y T es el tiempo por selección en segundos, igual a la duración de la ventana (2 s) más un tiempo de cambio de mirada de 0,55 s, valor empleado en [6].
+
+**Análisis estadístico**
+
+Las diferencias de exactitud e ITR entre condiciones experimentales y entre clasificadores se evaluarán mediante pruebas estadísticas para muestras relacionadas, considerando a cada sujeto de prueba como unidad de análisis [[P15: Definir las pruebas estadísticas y el nivel de significancia]].
+
+**Herramientas**
+
+El procesamiento, el entrenamiento de los modelos y el análisis estadístico se implementarán en el lenguaje Python con bibliotecas de procesamiento de señales, aprendizaje automático y aprendizaje profundo [[P16: Especificar las bibliotecas, sus versiones y el hardware de cómputo (GPU)]].
 
 ## 4.8 Etapas de Intervención del Estudio
 
@@ -282,6 +323,7 @@ Las etapas tendrán una relación secuencial, de manera que los productos de cad
 [5] Y. Wang, X. Chen, X. Gao, and S. Gao, "A benchmark dataset for SSVEP-based brain–computer interfaces," *IEEE Trans. Neural Syst. Rehabil. Eng.*, vol. 25, pp. 1746–1752, 2017, doi: 10.1109/TNSRE.2016.2627556.
 [6] B. Liu, X. Huang, Y. Wang, X. Chen, and X. Gao, "BETA: A large benchmark database toward SSVEP-BCI application," *Front. Neurosci.*, vol. 14, Art. no. 627, 2020, doi: 10.3389/fnins.2020.00627.
 [7] J. R. Wolpaw, N. Birbaumer, D. J. McFarland, G. Pfurtscheller, and T. M. Vaughan, "Brain–computer interfaces for communication and control," *Clin. Neurophysiol.*, vol. 113, pp. 767–791, 2002, doi: 10.1016/S1388-2457(02)00057-3.
+[8] Laboratorio BCI de la Universidad de Tsinghua, "Download," bci.med.tsinghua.edu.cn. [En línea]. Disponible en: https://bci.med.tsinghua.edu.cn/download.html (accedido: 28 nov. 2026).
 :::
 
 # ANEXOS

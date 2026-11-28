@@ -62,6 +62,14 @@ def audit_text_content(title: str, text: str, perfil: str = "sipangpt") -> tuple
     elif brackets:
         issues.append(f"Citas numéricas entre corchetes detectadas ({len(brackets)}): {brackets[:5]}")
 
+    # 3b. Marcadores [[Pnn: ...]] mal formados (p. ej. con corchetes anidados como [6])
+    if perfil == "plan_eeg":
+        abiertos = len(re.findall(r"\[\[P\d+:", text))
+        validos = len(NOTA_RE.findall(text))
+        if abiertos != validos:
+            issues.append(f"Marcadores [[Pnn: ...]] mal formados: {abiertos - validos} "
+                          "(no use corchetes dentro de un marcador)")
+
     # 4. Marcadores residuales de borrador no permitidos en producción
     draft_markers = re.findall(r"\b(?:PENDIENTE|BORRADOR)\b", text)
     if draft_markers:
