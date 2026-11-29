@@ -111,7 +111,7 @@ La generación de señales EEG sintéticas podría contribuir a reducir la depen
 
 #### 1.2.3.2 Alcances
 
-Se aborda el uso de bases de datos de acceso libre para la síntesis de señales EEG caracterizadas exclusivamente por el paradigma SSVEP para modelos de clasificación en base a datos de entrenamiento. Esto incluye el tipo de tratamiento que las señales van a ser expuestos, métodos de preprocesamiento de señales en tiempo y frecuencia, los clasificadores de frecuencia tales como: Clasificadores en base a PSD, TRCA y redes neuronales profundas como EEGNet y WaveNet. Comparados en referencia al uso de métodos adoptados por el estado del arte como  FBCCA.
+Se aborda el uso de bases de datos de acceso libre para la síntesis de señales EEG caracterizadas exclusivamente por el paradigma SSVEP para modelos de clasificación en base a datos de entrenamiento. Esto incluye el tipo de tratamiento que las señales van a ser expuestos, métodos de preprocesamiento de señales en tiempo y frecuencia, los clasificadores de frecuencia tales como: Clasificadores en base a PSD y redes neuronales profundas como EEGNet y WaveNet. Comparados en referencia al uso de métodos adoptados por el estado del arte como  FBCCA y TRCA.
 
 No se abordará la adquisición de nuevos datos de entrenamiento. Como delimitación preliminar, no se plantea desarrollar un sistema BCI clínico completo ni validar una aplicación médica. Tampoco se asumirá que la generación sintética permite reemplazar íntegramente la adquisición de señales reales. Estos límites deberán ajustarse al alcance definitivo de la tesis.
 
@@ -191,7 +191,7 @@ La investigación es de tipo aplicada, ya que utiliza conocimientos existentes s
 
 ## 4.2 Nivel de Investigación
 
-La investigación es de nivel explicativo, dado que busca determinar el efecto que produce la estrategia de aumento de datos (variable independiente) sobre el desempeño de los clasificadores SSVEP (variable dependiente), con distintas cantidades de datos reales de entrenamiento. Para ello, se manipulan deliberadamente las condiciones experimentales descritas en 4.5 y sus resultados se contrastan con los de la condición sin aumento y con los de la línea base FBCCA.
+La investigación es de nivel explicativo, dado que busca determinar el efecto que produce la estrategia de aumento de datos (variable independiente) sobre el desempeño de los clasificadores SSVEP (variable dependiente), con distintas cantidades de datos reales de entrenamiento. Para ello, se manipulan deliberadamente las condiciones experimentales descritas en 4.5 y sus resultados se contrastan con los de la condición sin aumento y con los de los métodos de referencia FBCCA y TRCA.
 
 ## 4.3 Métodos de Trabajo.
 
@@ -225,7 +225,7 @@ La investigación adopta un diseño experimental computacional, en el que se man
 - **Aumento tradicional:** las señales reales de entrenamiento se complementan con copias obtenidas mediante traslación en el tiempo.
 - **Aumento generativo:** las señales reales de entrenamiento se complementan con señales sintéticas producidas por el modelo generativo basado en Transformers propuesto.
 
-Cada condición se evalúa con los clasificadores basados en PSD, TRCA, EEGNet y WaveNet, de forma independiente sobre las bases de datos Benchmark y BETA.
+Cada condición se evalúa con los clasificadores basados en PSD, EEGNet y WaveNet, de forma independiente sobre las bases de datos Benchmark y BETA.
 
 La evaluación se realizará entre sujetos (*cross-subject*) mediante validación cruzada dejando un grupo de sujetos fuera (*leave-one-group-out*). Los participantes de cada base de datos se asignarán aleatoriamente a cinco grupos disjuntos. En cada iteración, la totalidad de los registros de los participantes de un grupo se reserva como conjunto de prueba y los registros de los participantes de los cuatro grupos restantes conforman el conjunto de entrenamiento. El procedimiento se repite hasta que cada grupo haya sido utilizado una vez como conjunto de prueba, de modo que el desempeño se mide siempre sobre sujetos cuyas señales no fueron vistas durante el entrenamiento.
 
@@ -237,7 +237,9 @@ Para evitar la filtración de información entre conjuntos, el entrenamiento del
 
 El método FBCCA se empleará como referencia de comparación del estado del arte. Al no requerir datos de entrenamiento, su desempeño no depende de la estrategia de aumento, por lo que se evalúa una única vez sobre cada sujeto de prueba y constituye la línea base frente a la cual se contrastan los clasificadores entrenados en las tres condiciones experimentales.
 
-El desempeño de cada clasificador se reportará mediante la exactitud (*accuracy*), expresada como la media y la desviación estándar entre los sujetos de prueba, así como la tasa de transferencia de información (*Information Transfer Rate*, ITR), expresada en bits por minuto y calculada a partir de la exactitud, el número de objetivos de estimulación y la duración de la ventana de análisis [8].
+El método TRCA (*Task-Related Component Analysis*) [8] se empleará como segunda referencia del estado del arte. A diferencia de FBCCA, TRCA requiere datos de calibración del propio usuario para estimar sus filtros espaciales. Además, su exactitud depende en gran medida de la cantidad de bloques de entrenamiento disponibles [6], [8]. Por ello, se evaluará según su uso habitual, dentro de cada sujeto: para cada participante de ambas bases se aplicará una validación cruzada dejando un bloque fuera, en la que el método se calibra con los bloques restantes del mismo participante y se prueba con el bloque excluido. Esta referencia representa el desempeño alcanzable con calibración personal, no utiliza aumento de datos y emplea el mismo preprocesamiento que los demás métodos.
+
+El desempeño de cada clasificador se reportará mediante la exactitud (*accuracy*), expresada como la media y la desviación estándar entre los sujetos de prueba, así como la tasa de transferencia de información (*Information Transfer Rate*, ITR), expresada en bits por minuto y calculada a partir de la exactitud, el número de objetivos de estimulación y la duración de la ventana de análisis [9].
 
 Para analizar el efecto de la escasez de datos (OE4), el protocolo anterior se repetirá variando el número de bloques de registro utilizados de cada sujeto de entrenamiento, lo que equivale a simular sesiones de calibración de menor duración. Los sujetos de prueba se evalúan siempre con la totalidad de sus bloques. Se considerarán todos los niveles posibles: de uno a seis bloques por sujeto en Benchmark [5] y de uno a cuatro bloques por sujeto en BETA [6].
 
@@ -245,14 +247,14 @@ En las condiciones con aumento se añadirá una señal aumentada por cada señal
 
 ## 4.6 Técnicas e Instrumentos de Recolección de Datos.
 
-La recolección de datos se realizará mediante la técnica de análisis documental de fuentes secundarias, dado que el estudio no contempla la adquisición experimental de nuevas señales EEG. Los registros se obtendrán de los repositorios públicos de Benchmark [5] y BETA [6], disponibles en el sitio de descarga del laboratorio BCI de la Universidad de Tsinghua [9].
+La recolección de datos se realizará mediante la técnica de análisis documental de fuentes secundarias, dado que el estudio no contempla la adquisición experimental de nuevas señales EEG. Los registros se obtendrán de los repositorios públicos de Benchmark [5] y BETA [6], disponibles en el sitio de descarga del laboratorio BCI de la Universidad de Tsinghua [10].
 
 Los instrumentos de recolección serán los propios archivos de las bases de datos:
 
-- **Benchmark:** un archivo .mat por participante (S1 a S35) con una matriz de 64 canales × 1500 muestras × 40 objetivos × 6 bloques, acompañado de los archivos de información de los participantes, de posiciones de los electrodos y de frecuencias y fases de estimulación [9].
+- **Benchmark:** un archivo .mat por participante (S1 a S35) con una matriz de 64 canales × 1500 muestras × 40 objetivos × 6 bloques, acompañado de los archivos de información de los participantes, de posiciones de los electrodos y de frecuencias y fases de estimulación [10].
 - **BETA:** un archivo .mat por participante (S1 a S70) con los datos EEG organizados como canales × muestras × bloques × objetivos, junto con su información complementaria de canales, participantes y SNR [6].
 
-En ambas bases, cada ensayo incluye 0,5 s previos al inicio del estímulo y las señales se encuentran remuestreadas a 250 Hz [6], [9].
+En ambas bases, cada ensayo incluye 0,5 s previos al inicio del estímulo y las señales se encuentran remuestreadas a 250 Hz [6], [10].
 
 Antes del procesamiento se verificará la integridad de las descargas, comprobando que el número de participantes, bloques y objetivos, así como las dimensiones de cada archivo, coincidan con la documentación de cada base. Asimismo, los resultados generados durante la experimentación (métricas por participante, grupo de validación, nivel de escasez, semilla y condición experimental) se registrarán en archivos estructurados, que constituirán el instrumento de recolección de los resultados del estudio.
 
@@ -260,7 +262,7 @@ Antes del procesamiento se verificará la integridad de las descargas, comproban
 
 **Preprocesamiento**
 
-Las señales de ambas bases se procesarán con el mismo flujo. En primer lugar, se seleccionarán los canales P3, Pz, P4, O1, Oz y O2. A continuación, se extraerán ventanas de 2 s a partir del inicio del estímulo, lo que corresponde a 500 muestras a 250 Hz contadas desde la muestra situada a 0,5 s del comienzo de cada ensayo. Luego, se aplicará un filtro pasa-banda de 5 a 100 Hz, rango compatible con la frecuencia de muestreo de 250 Hz de ambas bases. Además, se aplicará un filtro notch de 50 Hz para eliminar el ruido de la línea eléctrica, cuya frecuencia corresponde a la red del lugar de registro [6], [9]. Por último, cada canal de cada ensayo se normalizará mediante z-score, de modo que tenga media cero y desviación estándar unitaria. La media y la desviación estándar se calcularán sobre la propia ventana, por lo que la normalización no utiliza información de otros ensayos ni de otros sujetos.
+Las señales de ambas bases se procesarán con el mismo flujo. En primer lugar, se seleccionarán los canales P3, Pz, P4, O1, Oz y O2. A continuación, se extraerán ventanas de 2 s a partir del inicio del estímulo, lo que corresponde a 500 muestras a 250 Hz contadas desde la muestra situada a 0,5 s del comienzo de cada ensayo. Luego, se aplicará un filtro pasa-banda de 5 a 100 Hz, rango compatible con la frecuencia de muestreo de 250 Hz de ambas bases. Además, se aplicará un filtro notch de 50 Hz para eliminar el ruido de la línea eléctrica, cuya frecuencia corresponde a la red del lugar de registro [6], [10]. Por último, cada canal de cada ensayo se normalizará mediante z-score, de modo que tenga media cero y desviación estándar unitaria. La media y la desviación estándar se calcularán sobre la propia ventana, por lo que la normalización no utiliza información de otros ensayos ni de otros sujetos.
 
 **Aumento de datos**
 
@@ -272,11 +274,11 @@ Las señales sintéticas se compararán con las señales reales de la misma clas
 
 **Clasificación (OE3 y OE4)**
 
-En cada iteración de la validación cruzada se entrenarán los clasificadores basados en PSD, TRCA, EEGNet y WaveNet con el conjunto de entrenamiento correspondiente a cada condición experimental y se evaluarán sobre los sujetos de prueba. El método FBCCA se aplicará directamente sobre los sujetos de prueba como línea base.
+En cada iteración de la validación cruzada se entrenarán los clasificadores basados en PSD, EEGNet y WaveNet con el conjunto de entrenamiento correspondiente a cada condición experimental y se evaluarán sobre los sujetos de prueba. El método FBCCA se aplicará directamente sobre los sujetos de prueba como línea base. El método TRCA se evaluará dentro de cada sujeto mediante validación cruzada dejando un bloque fuera, según lo descrito en 4.5.
 
 **Métricas de desempeño**
 
-La exactitud se calculará como la proporción de ensayos correctamente clasificados de cada sujeto de prueba y se reportará como media y desviación estándar entre sujetos. La ITR, en bits por minuto, se calculará según [8]:
+La exactitud se calculará como la proporción de ensayos correctamente clasificados de cada sujeto de prueba y se reportará como media y desviación estándar entre sujetos. La ITR, en bits por minuto, se calculará según [9]:
 
 ::: ecuacion
 ITR = 60 · [log2 M + P log2 P + (1 − P) log2((1 − P) / (M − 1))] / T
@@ -335,8 +337,9 @@ Las etapas tendrán una relación secuencial, de manera que los productos de cad
 [5] Y. Wang, X. Chen, X. Gao, and S. Gao, "A benchmark dataset for SSVEP-based brain–computer interfaces," *IEEE Trans. Neural Syst. Rehabil. Eng.*, vol. 25, pp. 1746–1752, 2017, doi: 10.1109/TNSRE.2016.2627556.
 [6] B. Liu, X. Huang, Y. Wang, X. Chen, and X. Gao, "BETA: A large benchmark database toward SSVEP-BCI application," *Front. Neurosci.*, vol. 14, Art. no. 627, 2020, doi: 10.3389/fnins.2020.00627.
 [7] S. Studer, T. B. Bui, C. Drescher, A. Hanuschkin, L. Winkler, S. Peters, and K.-R. Müller, "Towards CRISP-ML(Q): A machine learning process model with quality assurance methodology," *Mach. Learn. Knowl. Extr.*, vol. 3, no. 2, pp. 392–413, 2021, doi: 10.3390/make3020020.
-[8] J. R. Wolpaw, N. Birbaumer, D. J. McFarland, G. Pfurtscheller, and T. M. Vaughan, "Brain–computer interfaces for communication and control," *Clin. Neurophysiol.*, vol. 113, pp. 767–791, 2002, doi: 10.1016/S1388-2457(02)00057-3.
-[9] Laboratorio BCI de la Universidad de Tsinghua, "Download," bci.med.tsinghua.edu.cn. [En línea]. Disponible en: https://bci.med.tsinghua.edu.cn/download.html (accedido: 28 nov. 2026).
+[8] M. Nakanishi, Y. Wang, X. Chen, Y.-T. Wang, X. Gao, and T.-P. Jung, "Enhancing detection of SSVEPs for a high-speed brain speller using task-related component analysis," *IEEE Trans. Biomed. Eng.*, vol. 65, pp. 104–112, 2018, doi: 10.1109/TBME.2017.2694818.
+[9] J. R. Wolpaw, N. Birbaumer, D. J. McFarland, G. Pfurtscheller, and T. M. Vaughan, "Brain–computer interfaces for communication and control," *Clin. Neurophysiol.*, vol. 113, pp. 767–791, 2002, doi: 10.1016/S1388-2457(02)00057-3.
+[10] Laboratorio BCI de la Universidad de Tsinghua, "Download," bci.med.tsinghua.edu.cn. [En línea]. Disponible en: https://bci.med.tsinghua.edu.cn/download.html (accedido: 28 nov. 2026).
 :::
 
 # ANEXOS
