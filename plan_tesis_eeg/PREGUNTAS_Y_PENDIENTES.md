@@ -23,23 +23,23 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | D3 | Formato | **A4, Times New Roman 12, interlineado 1,5** (márgenes 3,5/2,5 cm). |
 | D4 | Asesor | **Se deja sin completar** (marcador P00 en la portada). |
 | D5 | Bases de datos | **Ambas: Benchmark y BETA** (Universidad de Tsinghua). |
-| D6 | Clasificadores | **Entrenados en las 3 condiciones:** clasificador basado en PSD, EEGNet y WaveNet. **Referencias del estado del arte:** FBCCA (sin entrenamiento) y TRCA [8] (desde el 29/11/2026; ver D25). |
+| D6 | Clasificadores | **Entrenados en las 3 condiciones:** clasificador basado en PSD, EEGNet y WaveNet. **Referencias del estado del arte:** FBCCA (sin entrenamiento) y TRCA [18] (desde el 29/11/2026; ver D25). |
 | D7 | Aumentos clásicos | **Solo traslación en el tiempo, implementada como segmentación por ventana deslizante** (*sliding-window segmentation*) dentro del periodo de estimulación, con **ventana de 2 s y paso de 0,2 s (50 muestras)**: 15 ventanas desplazadas por ensayo en Benchmark y 5 en BETA S16–S70; por cada ensayo real se elige al azar una de las ventanas desplazadas (proporción 1:1). La inversión temporal **se descartó** porque invierte la fase del SSVEP. Redactado en 4.7. |
 | D8 | Métricas de clasificación | **Exactitud (*accuracy*) media ± desviación estándar entre sujetos e ITR** (bits/min). |
 | D9 | Métricas de generación | **PSD y SNR**, más otras que aún se están investigando. |
 | D10 | Protocolo de evaluación | **Entre sujetos, con validación cruzada de 5 grupos de sujetos** (*leave-one-group-out*), asignados al azar en cada base. El generador y los aumentos se ajustan solo con los sujetos de entrenamiento de cada iteración. Redactado en 4.5. |
-| D12 | Escasez (OE4) | **Eje A, todos los niveles:** de 1 a 6 bloques por sujeto de entrenamiento en Benchmark y de 1 a 4 en BETA (verificado: Readme de Benchmark y [6]). |
+| D12 | Escasez (OE4) | **Eje A, todos los niveles:** de 1 a 6 bloques por sujeto de entrenamiento en Benchmark y de 1 a 4 en BETA (verificado: Readme de Benchmark y [16]). |
 | D13 | Proporción de aumento | **r = 1** (una señal aumentada por cada señal real), igual para la traslación y para el Transformer. Sin análisis de sensibilidad. |
-| D15 | Duración de ventanas | **Ventanas de 2 s en ambas bases** (duración mínima de BETA, S1–S15; verificado en [6]). Benchmark (5 s) se recorta igual, de modo que las dos bases sean comparables. Los grupos se asignan al azar sin estratificar. Redactado en 4.5. |
-| D16 | Sistema de electrodos | Se menciona que BETA usa el **10-10** [6] y que los canales **se adaptarán al 10-20** (ver Q12). Redactado en 3.1. |
+| D15 | Duración de ventanas | **Ventanas de 2 s en ambas bases** (duración mínima de BETA, S1–S15; verificado en [16]). Benchmark (5 s) se recorta igual, de modo que las dos bases sean comparables. Los grupos se asignan al azar sin estratificar. Redactado en 4.5. |
+| D16 | Sistema de electrodos | Se menciona que BETA usa el **10-10** [16] y que los canales **se adaptarán al 10-20** (ver Q12). Redactado en 3.1. |
 | D17 | Origen de las bases | "Publicadas por el laboratorio BCI de la Universidad de Tsinghua". Redactado en 4.4. |
-| D18 | Inicio de la ventana | **2 s contados desde el inicio del estímulo**, sin desfase de latencia. En los archivos, el estímulo empieza a los 0,5 s del ensayo (muestra 125 a 250 Hz) en ambas bases (Readme de Benchmark y [6]). Redactado en 4.5. |
+| D18 | Inicio de la ventana | **2 s contados desde el inicio del estímulo**, sin desfase de latencia. En los archivos, el estímulo empieza a los 0,5 s del ensayo (muestra 125 a 250 Hz) en ambas bases (Readme de Benchmark y [16]). Redactado en 4.5. |
 | D19 | Canales | **Opción (a): solo P3, Pz, P4, O1, Oz y O2**, los canales parieto-occipitales comunes al 10-10 y al 10-20. Se descartan PO3, PO4, PO5, PO6 y POz. Redactado en 3.1. Pendiente técnico: confirmar los nombres exactos de esos seis canales en `64-channels.loc` (Benchmark) y en la matriz de canales de BETA antes de programar la selección. |
 | D20 | Generador condicionado | **Confirmado:** el Transformer se entrena condicionado a la frecuencia de estimulación, para que cada señal sintética tenga etiqueta. Redactado en 4.7. |
-| D21 | Tiempo T del ITR | **T = 2 s + 0,55 s = 2,55 s en ambas bases.** [6] adopta los 0,55 s "according to the previous studies (Chen et al., 2015b; Wang et al., 2017)", y Wang et al. 2017 es Benchmark [5]: el valor es el mismo y no hace falta promediar. Pendiente: confirmarlo en el PDF de [5], que no está en `Papers/`. |
-| D22 | Filtrado y normalización | **Pasa-banda de 5 a 100 Hz** (por debajo de los 125 Hz de Nyquist a 250 Hz), **notch de 50 Hz** (red eléctrica del lugar de registro; ambas bases ya traían un notch de 50 Hz [6], [10]) y **z-score por canal de cada ensayo**, con la media y la DE de la propia ventana (sin información de otros sujetos). Redactado en 4.7. |
+| D21 | Tiempo T del ITR | **T = 2 s + 0,55 s = 2,55 s en ambas bases.** [16] adopta los 0,55 s "according to the previous studies (Chen et al., 2015b; Wang et al., 2017)", y Wang et al. 2017 es Benchmark [15]: el valor es el mismo y no hace falta promediar. Pendiente: confirmarlo en el PDF de [15], que no está en `Papers/`. |
+| D22 | Filtrado y normalización | **Pasa-banda de 5 a 100 Hz** (por debajo de los 125 Hz de Nyquist a 250 Hz), **notch de 50 Hz** (red eléctrica del lugar de registro; ambas bases ya traían un notch de 50 Hz [16], [20]) y **z-score por canal de cada ensayo**, con la media y la DE de la propia ventana (sin información de otros sujetos). Redactado en 4.7. |
 | D23 | BETA S1–S15 | **Solo como sujetos de prueba:** nunca se entrenan ni se aumentan. Los 5 grupos de BETA se forman con S16–S70 (11 sujetos por grupo) y S1–S15 se evalúan en cada una de las 5 iteraciones; sus resultados se promedian entre iteraciones. Redactado en 4.5 y 4.7. |
-| D24 | Tipo, nivel y método | **Aplicada, cuantitativa, nivel explicativo, método experimental computacional** con CRISP-ML(Q) [7] como marco de proceso (sin las fases de despliegue y monitoreo). Redactado en 4.1–4.3. Propuesta: confirmar con el asesor. |
+| D24 | Tipo, nivel y método | **Aplicada, cuantitativa, nivel explicativo, método experimental computacional** con CRISP-ML(Q) [17] como marco de proceso (sin las fases de despliegue y monitoreo). Redactado en 4.1–4.3. Propuesta: confirmar con el asesor. |
 | D25 | TRCA como referencia | **TRCA pasa de clasificador a referencia del estado del arte**, evaluado **dentro de cada sujeto** (uso clásico): validación cruzada dejando un bloque fuera en cada participante de ambas bases (incluidos BETA S1–S15), sin aumento y con el mismo preprocesamiento. Representa el techo con calibración personal; su protocolo es distinto al de los demás métodos (entre sujetos), lo que debe aclararse al comparar. Redactado en 1.2.3.2, 4.2, 4.5 y 4.7. |
 | D14 | Repeticiones | **3 semillas por nivel**, promediadas por sujeto antes de calcular la media ± DE entre sujetos. |
 | D11 | FBCCA | **Línea base del estado del arte:** no se entrena, así que se evalúa una vez por sujeto de prueba y no depende del aumento. |
@@ -50,7 +50,8 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | # | Pregunta | Afecta a |
 |---|---|---|
 | Q2b | **Otras métricas de generación** (por investigar): candidatas a evaluar (verificar), como la correlación temporal real/sintético, la distancia entre PSD medias, la SNR en armónicos, la visualización t-SNE/UMAP y *train-on-synthetic-test-on-real* (TSTR). | OE2, 4.7 |
-| Q14 | **¿TRCA también se evalúa con menos bloques de calibración?** Con el eje A de escasez, podría calibrarse con 1, 2… bloques del propio sujeto para mostrar cuánto cae con poca calibración (según [6], [8], la exactitud de TRCA depende mucho del número de bloques). Por ahora 4.5 usa todos los bloques restantes (dejar uno fuera). | 4.5 |
+| Q14 | **¿TRCA también se evalúa con menos bloques de calibración?** Con el eje A de escasez, podría calibrarse con 1, 2… bloques del propio sujeto para mostrar cuánto cae con poca calibración (según [16], [18], la exactitud de TRCA depende mucho del número de bloques). Por ahora 4.5 usa todos los bloques restantes (dejar uno fuera). | 4.5 |
+| Q15 | **¿Traslación convencional o con fase fija (PLTS)?** Mai *et al.* [7] señalan que la traslación en el tiempo convencional no mejora el desempeño en SSVEP porque rompe la sincronía de fase, y proponen PLTS. La traslación de D7 (paso de 0,2 s) es la convencional: con 8–15,8 Hz equivale a 1,6–3,16 ciclos, que no son enteros. Opciones: (a) mantenerla como línea base clásica y justificarla con [7]; (b) reemplazarla por PLTS; (c) evaluar ambas. | D7, 4.7 |
 | Q6 | **¿Hipótesis y variables?** El plan no las tiene; confirmar si la guía de la UNI las exige. | Estructura |
 
 > **Nota sobre la traslación en el tiempo (D7):** al desplazar la ventana también cambia la fase
@@ -65,20 +66,15 @@ python scripts/audit_style_grammar.py --perfil plan_eeg
 | ID | Sección | Nota literal | Qué hay que hacer |
 |---|---|---|---|
 | P00 | Portada | Nombre del asesor | Se deja pendiente por decisión D4. |
-| P01 | 1.2 | Agregar fuente o calcular en base a los articulos | Sustentar los "10 - 45 min por sujeto por sesión" con la duración declarada de los protocolos de Benchmark y BETA, o con los artículos [1]–[4]. |
-| P02 | 1.2 | Es el unico metodo? | No: también existen el CCA estándar y otros métodos sin entrenamiento (verificar). Redactar algo como "métodos sin entrenamiento como CCA y FBCCA [n]". |
-| P04 | 1.2 | Completar la lista de metodos usados | Candidatos (verificar): EEGNet, CCNN, ConvCA, la DNN de Guney et al., SSVEPformer. Confirmar con fuente el uso de **WaveNet** como *clasificador* SSVEP (originalmente es un modelo generativo de audio). |
-| P05 | 1.2 | Buscar acerca de generalizacion y detalles con respecto a los metodos | Evidencia de la caída de exactitud entre sujetos (*cross-subject*) frente a dentro de sujeto (*within-subject*). |
-| P06 | 1.2 | Hablar de los metodos de aumento de datos clasicos | Un párrafo sobre **traslación en el tiempo** (D7), con su cita IEEE. |
-| P07 | 1.2 | Hablar acerca de la ia generativa y su uso en generacion de datos extras | Un párrafo sobre modelos generativos para EEG sintético (GAN, VAE, difusión, Transformers) enlazado con [4], que conduzca a la elección de Transformers (D1). |
+| P01 | 1.2 | Agregar fuente o calcular en base a los articulos | Sustentar los "10 - 45 min por sujeto por sesión" con la duración declarada de los protocolos de Benchmark y BETA, o con los artículos [11]–[14]. |
 
 | P14 | 4.7 Evaluación OE2 | Completar las métricas adicionales de similitud estadística, temporal y espacial | **Por definir** (Q2b). |
-| P15 | 4.7 Análisis estadístico | Confirmar la prueba estadística definitiva y el nivel de significancia | **Provisional: ANOVA de medidas repetidas** (como [6]). Falta el nivel de significancia (p. ej. 0,05) y la prueba *post hoc*. |
+| P15 | 4.7 Análisis estadístico | Confirmar la prueba estadística definitiva y el nivel de significancia | **Provisional: ANOVA de medidas repetidas** (como [16]). Falta el nivel de significancia (p. ej. 0,05) y la prueba *post hoc*. |
 | P16 | 4.7 Herramientas | Especificar las bibliotecas, sus versiones y el hardware de cómputo (GPU) | Se completa al iniciar la implementación; alimenta 5.2. |
 
 | P17 | 4.1 | Agregar la referencia metodológica IEEE que respalde la clasificación del tipo y del nivel de investigación | Usar el manual de metodología que exija o recomiende la UNI (p. ej. el texto de metodología del curso). No se ha citado ninguno para no inventar la fuente. |
 
-Resueltos: P13 (ventana deslizante con paso de 0,2 s; BETA S1–S15 solo como prueba), P12 (filtro 5–100 Hz, notch de 50 Hz y z-score por canal), P03 (se eliminó la afirmación sobre las armónicas en FBCCA), P08 (D1: Transformers), P09 (ITR: Wolpaw et al. [9]), P10 (bloques: Benchmark [5] y BETA [6]) y P11 (ventana de 2 s).
+Resueltos: P02, P04, P05, P06 y P07 (redactados en 1.2 con [1]–[10] el 29/11/2026; ver la sección F), P13 (ventana deslizante con paso de 0,2 s; BETA S1–S15 solo como prueba), P12 (filtro 5–100 Hz, notch de 50 Hz y z-score por canal), P03 (se eliminó la afirmación sobre las armónicas en FBCCA), P08 (D1: Transformers), P09 (ITR: Wolpaw et al. [19]), P10 (bloques: Benchmark [15] y BETA [16]) y P11 (ventana de 2 s).
 
 ---
 
@@ -99,8 +95,8 @@ Resueltos: P13 (ventana deslizante con paso de 0,2 s; BETA S1–S15 solo como pr
 
 | # | Ubicación | Texto actual | Observación |
 |---|---|---|---|
-| E7 | 1.2.1 | "yadav et al", "Riascos, et al", "Karikari, et al" | En IEEE: "Yadav *et al.* [3]", sin coma antes de *et al.* |
-| E8 | 1.2.1 | "…[2]. Existe…" / "[3]. Menciona…" | El punto corta la oración: "…[2], existe…", "…[3] menciona…". |
+| E7 | 1.2.1 | "yadav et al", "Riascos, et al", "Karikari, et al" | En IEEE: "Yadav *et al.* [13]", sin coma antes de *et al.* |
+| E8 | 1.2.1 | "…[12]. Existe…" / "[13]. Menciona…" | El punto corta la oración: "…[12], existe…", "…[13] menciona…". |
 | E9 | 1.2 | "Descripción. del Problema" (índice y título) | Sobra un punto. |
 | E10 | Índice | "1.1 Diagnostico" | Sin tilde; en el cuerpo dice "Diagnóstico". |
 | E12 | Título del Cap. I (PDF) | "PROBLEMА" | En el PDF la "А" es cirílica; ya se transcribió con "A" latina. |
@@ -113,21 +109,31 @@ Resueltos: P13 (ventana deslizante con paso de 0,2 s; BETA S1–S15 solo como pr
 
 ## F. Referencias (enlaces se mantienen por ahora)
 
-> **Renumeración (28/11/2026):** al citar CRISP-ML(Q) en 4.3 como [7], Wolpaw et al. pasó de [7] a [8] y el sitio de Tsinghua de [8] a [9], para respetar el orden IEEE de primera aparición. **Segunda renumeración (29/11/2026):** al citar TRCA en 4.5 como [8], Wolpaw et al. pasó a [9] y el sitio de Tsinghua a [10]. La bitácora (sección G) conserva la numeración vigente en cada fecha. El auditor verifica ese orden automáticamente.
+> **Renumeración (28/11/2026):** al citar CRISP-ML(Q) en 4.3 como [7], Wolpaw et al. pasó de [7] a [8] y el sitio de Tsinghua de [8] a [9], para respetar el orden IEEE de primera aparición. **Segunda renumeración (29/11/2026):** al citar TRCA en 4.5 como [8], Wolpaw et al. pasó a [9] y el sitio de Tsinghua a [10]. La bitácora (sección G) conserva la numeración vigente en cada fecha. El auditor verifica ese orden automáticamente. **Tercera renumeración (29/11/2026):** al redactar P02 y P04–P07 en 1.2, que aparece antes de 1.2.1, se insertaron diez fuentes nuevas como [1]–[10] y las anteriores [1]–[10] pasaron a [11]–[20]. Las demás secciones de esta hoja ya usan la numeración nueva.
 
 | Ref. | Enlace actual | Pendiente para la versión final |
 |---|---|---|
-| [1] | esann.org/…/ES2024-4.pdf | Formato IEEE completo (autores, título, ESANN 2024, páginas). |
-| [2] | sci-net.xyz/10.1007/s12551-023-01138-6 | Enlace oficial `https://doi.org/10.1007/s12551-023-01138-6` y formato IEEE. |
-| [3] | sci-net.xyz/10.1007/s11042-023-15653-x | Enlace oficial `https://doi.org/10.1007/s11042-023-15653-x` y formato IEEE. |
-| [4] | ieeexplore-ieee-org.uni.lookproxy.com/… | Enlace oficial `https://ieeexplore.ieee.org/document/9385317` y formato IEEE. |
-| [5] | doi: 10.1109/TNSRE.2016.2627556 | Benchmark (Wang et al., 2017). Datos tomados de la lista de referencias de [6]; **el artículo original no está en `Papers/`**: verificar el número de fascículo. |
-| [6] | doi: 10.3389/fnins.2020.00627 | BETA (Liu et al., 2020). **Verificado con el PDF** en `Papers/fnins-14-00627.pdf`. |
-| [7] | doi: 10.3390/make3020020 | CRISP-ML(Q) (Studer et al., 2021), citado en 4.3. Metadatos reutilizados de la tesis SipánGPT de este repositorio (TESIS.md, verificada en su Hito 21). |
-| [8] | doi: 10.1109/TBME.2017.2694818 | TRCA (Nakanishi et al., 2018). Datos tomados de la lista de referencias de [6]; el artículo original no está en `Papers/`: verificar el número de fascículo. |
-| [9] | doi: 10.1016/S1388-2457(02)00057-3 | Fórmula del ITR (Wolpaw et al., 2002). Datos tomados de la lista de referencias de [6]; verificar el número de fascículo. |
-| [10] | bci.med.tsinghua.edu.cn/download.html | Sitio de descarga (verificado el 28/11/2026, HTTP 200). Respalda los datos del Readme de Benchmark citados en 4.6. |
-| - | - | Solo hay 4 antecedentes; ampliar 1.2.1. Agregar las referencias de FBCCA, EEGNet, WaveNet y Transformer. |
+| [1] | doi: 10.1109/TNSRE.2024.3404432 | SSVEP-DAN (Chen *et al.*, 2024). Respalda que el CCA es un método sin entrenamiento. Solo resumen e introducción; fuente secundaria para CCA: conviene añadir el artículo original del CCA. |
+| [2] | doi: 10.3390/app12168274 | Wu *et al.*, 2022 (FBCCA sin datos de entrenamiento). Solo resumen; añadir el original de FBCCA (Chen *et al.*, 2015). |
+| [3] | doi: 10.1088/1741-2552/ab6a67 | Ravi *et al.*, 2020 (CNN dependiente e independiente del usuario). Cifras tomadas del resumen (conjunto 1, ventana de 1 s); verificar con el PDF. |
+| [4] | doi: 10.1016/j.neunet.2023.04.045 | SSVEPformer (Chen *et al.*, 2023). Verificado con el resumen del preprint. |
+| [5] | doi: 10.1109/ACCESS.2024.3442235 | Wahab *et al.*, 2024. Solo resumen; IEEE usa *et al.* por tener 8 autores. |
+| [6] | doi: 10.1016/j.jneumeth.2020.108885 | Lashgari *et al.*, 2020 (revisión de aumento de datos en EEG). Verificado con el resumen. |
+| [7] | doi: 10.1109/TNSRE.2023.3323351 | Mai *et al.*, 2023 (PLTS). Verificado con el resumen; ver Q15. |
+| [8] | doi: 10.53375/ijecer.2023.370 | Figueiredo *et al.*, 2023 (GAN para SSVEP). Verificado con el resumen. |
+| [9] | doi: 10.24425/mms.2026.3052 | Wiszniewski *et al.*, 2026 (GAN frente a difusión). Solo resumen; verificar volumen y páginas. |
+| [10] | doi: 10.1109/LRA.2021.3056355 | Bird *et al.*, 2021 (GPT-2 para EEG sintético). Verificado con el resumen. |
+| [11] | esann.org/…/ES2024-4.pdf | Formato IEEE completo (autores, título, ESANN 2024, páginas). |
+| [12] | sci-net.xyz/10.1007/s12551-023-01138-6 | Enlace oficial `https://doi.org/10.1007/s12551-023-01138-6` y formato IEEE. |
+| [13] | sci-net.xyz/10.1007/s11042-023-15653-x | Enlace oficial `https://doi.org/10.1007/s11042-023-15653-x` y formato IEEE. |
+| [14] | ieeexplore-ieee-org.uni.lookproxy.com/… | Enlace oficial `https://ieeexplore.ieee.org/document/9385317` y formato IEEE. |
+| [15] | doi: 10.1109/TNSRE.2016.2627556 | Benchmark (Wang et al., 2017). Datos tomados de la lista de referencias de [16]; **el artículo original no está en `Papers/`**: verificar el número de fascículo. |
+| [16] | doi: 10.3389/fnins.2020.00627 | BETA (Liu et al., 2020). **Verificado con el PDF** en `Papers/fnins-14-00627.pdf`. |
+| [17] | doi: 10.3390/make3020020 | CRISP-ML(Q) (Studer et al., 2021), citado en 4.3. Metadatos reutilizados de la tesis SipánGPT de este repositorio (TESIS.md, verificada en su Hito 21). |
+| [18] | doi: 10.1109/TBME.2017.2694818 | TRCA (Nakanishi et al., 2018). Datos tomados de la lista de referencias de [16]; el artículo original no está en `Papers/`: verificar el número de fascículo. |
+| [19] | doi: 10.1016/S1388-2457(02)00057-3 | Fórmula del ITR (Wolpaw et al., 2002). Datos tomados de la lista de referencias de [16]; verificar el número de fascículo. |
+| [20] | bci.med.tsinghua.edu.cn/download.html | Sitio de descarga (verificado el 28/11/2026, HTTP 200). Respalda los datos del Readme de Benchmark citados en 4.6. |
+| - | - | Solo hay 4 antecedentes; ampliar 1.2.1. Faltan los originales de CCA, FBCCA (Chen *et al.*, 2015), EEGNet (Lawhern *et al.*, 2018) y WaveNet, y una fuente que use WaveNet como clasificador SSVEP: EEGNet y WaveNet se mencionan en 1.2 sin cita. |
 
 ---
 
@@ -179,11 +185,17 @@ Resueltos: P13 (ventana deslizante con paso de 0,2 s; BETA S1–S15 solo como pr
 | 29/11/2026 | Referencias | [8] Wolpaw, [9] sitio | Se inserta [8] Nakanishi et al.; Wolpaw pasa a [9] y el sitio a [10] |
 
 ---
+| 29/11/2026 | 1.2 | "como el FBCCA [[P02…]]" | "como el análisis de correlación canónica (CCA) [1] y su extensión con banco de filtros, el FBCCA [2]" |
+| 29/11/2026 | 1.2 | "(EEGNet, WaveNet, [[P04…]] )" | "(EEGNet, WaveNet, redes convolucionales con entrada espectral [3] y SSVEPformer, basado en Transformers [4])" |
+| 29/11/2026 | 1.2 | [[P05…]] | Caída entre sujetos: Ravi *et al.* [3] (92,5% frente a 81,6%) y Wahab *et al.* [5] |
+| 29/11/2026 | 1.2 | [[P06…]] | Aumento clásico según Lashgari *et al.* [6] y problema de fase de la traslación en SSVEP con PLTS de Mai *et al.* [7] |
+| 29/11/2026 | 1.2 | [[P07…]] | IA generativa: GAN en SSVEP [8], GAN frente a difusión [9] y GPT-2 para EEG [10] |
+| 29/11/2026 | Referencias | [1]–[10] | Se insertan diez fuentes nuevas como [1]–[10]; las anteriores pasan a [11]–[20] |
 
 ## H. Qué se tiene que hacer (orden sugerido)
 
 1. Cuando se definan, cerrar P14 (métricas de generación) y P15 (prueba estadística definitiva) en 4.7.
-2. Conseguir los PDF de [1]–[4] y de las fuentes de Benchmark, BETA, FBCCA, TRCA, EEGNet y WaveNet en la carpeta de evidencias.
+2. Conseguir los PDF de [11]–[14] y de las fuentes de Benchmark, BETA, FBCCA, TRCA, EEGNet y WaveNet en la carpeta de evidencias.
 3. Cerrar P01, P02 y P04–P07 en 1.2 con citas IEEE.
 4. Cerrar P17 (referencia metodológica de 4.1–4.2).
 5. Completar el Cap. III con citas y definiciones (E15, E17); decidir qué hacer con los títulos duplicados de PSD y STFT.
@@ -201,7 +213,7 @@ disminuye cuando hay muchos. Para mostrarlo se necesita una **curva de aprendiza
 ITR) frente a la cantidad de datos reales, con una curva por condición (sin aumento, traslación y
 Transformer) y FBCCA como línea horizontal de referencia.
 
-**Datos de partida (verificados el 28/11/2026 con el Readme de Benchmark y el PDF de BETA [6]):**
+**Datos de partida (verificados el 28/11/2026 con el Readme de Benchmark y el PDF de BETA [16]):**
 
 | Base | Sujetos | Objetivos | Bloques por sujeto | Duración del estímulo |
 |---|---|---|---|---|
