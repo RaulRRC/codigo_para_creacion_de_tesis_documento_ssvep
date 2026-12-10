@@ -91,5 +91,5 @@ scratch/
 #Papers folder
 Papers
 
-#tesis
-plan_tesis_eeg
+#tesis: se versionan el plan EEG, su hoja de trabajo, el .docx y el logo; no las copias de respaldo
+plan_tesis_eeg/*.antes_*
